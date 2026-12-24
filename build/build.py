@@ -44,6 +44,7 @@ for lg in D:
     if D[lg][ri]: D[lg][ri] = D[lg][ri].replace('300+', '370+')
 s = s[:ks + 12] + ' '.join(keys) + s[ke:]
 di = s.find('const D='); dj = s.find('};\nconst LANGS', di)
+D.pop('ko', None)  # service is for markets outside Korea
 s = s[:di + 8] + json.dumps(D, ensure_ascii=False) + s[dj + 1:]
 # fall back to English for languages that do not yet have the new strings
 s = s.replace('KEYS.forEach((k,i)=>T[k]=D[l][i]);', 'KEYS.forEach((k,i)=>T[k]=D[l][i]??D.en[i]);')
@@ -445,6 +446,7 @@ CSS += '''/* v6: record */
 rep('@media (prefers-reduced-motion:reduce)', CSS + '@media (prefers-reduced-motion:reduce)')
 
 # ---------- JS ----------
+POL.pop('ko', None)
 JS = '''<script>
 const POL=''' + json.dumps(POL, ensure_ascii=False) + ''';
 function polOf(){return POL[L]||POL.en}
@@ -520,5 +522,7 @@ document.fonts&&document.fonts.ready.then(drawCard);
 last = s.rfind('</body>')
 s = s[:last] + JS + s[last:]
 s = s.replace('Autobot', 'Supercycl')
+s = s.replace('["ko","한국어","KO"],', '')
+s = s.replace('if(!D[l])l="en";', 'if(!D[l]||l==="ko")l="en";')
 open(OUT, 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'keys', len(keys))
