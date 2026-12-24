@@ -596,4 +596,12 @@ K.update({
 "g_risk": ("RISK", "風險指數", "위험 지수"),
 "swipe": ("Swipe to see more", "左右滑動查看更多", "좌우로 밀어 더 보기"),
 "eq_lbl": ("CUMULATIVE · 303 SIGNALS · 10/01–12/24 · FEES EXCLUDED", "累計報酬 · 303 筆訊號 · 10/01–12/24 · 未計手續費", "누적 수익 · 303건 · 10/01–12/24 · 수수료 제외"),
+"p_tbd": ("TBD", "待定", "미정"),
+"bill_t": ("Flexible billing", "彈性計費", "유연한 결제"),
+"bill_d": ("You won't be locked into a monthly plan. We plan to offer weekly passes, monthly and quarterly plans, yearly plans and one-off add-ons, so you can pay the way you trade. Final plans and prices will be announced before launch.", "不綁定月訂閱。預計提供週卡、月方案、季方案、年方案與單次加購等多種方式，依你的交易節奏選擇。正式方案與價格將於上線前公布。", "월 구독에 묶이지 않습니다. 주간권, 월·분기·연간 플랜, 단건 추가 구매 등 다양한 방식을 준비 중이며, 거래 스타일에 맞게 고르실 수 있습니다. 최종 플랜과 가격은 출시 전에 공지합니다."),
+"bill_1": ("Weekly pass", "週卡", "주간권"),
+"bill_2": ("Monthly / quarterly", "月 / 季方案", "월 / 분기"),
+"bill_3": ("Yearly", "年方案", "연간"),
+"bill_4": ("One-off add-ons", "單次加購", "단건 추가"),
+"pay_cov2": ("Payback can be used toward your plan fee.", "返佣可用來抵扣方案費用。", "페이백으로 플랜 요금을 상쇄할 수 있습니다."),
 })

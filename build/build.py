@@ -564,6 +564,21 @@ s = s.replace('(function(){let y=200,p=[];for(let i=0;i<=60;i++){y-= (Math.sin(i
 s = s.replace('font-size="11">EQUITY · 90D · DEMO</text>', 'font-size="11" id="eql"></text><text x="592" y="${p[p.length-1][1]-12}" text-anchor="end" fill="#D4FF3A" font-family="JetBrains Mono" font-size="13">+394.5%</text>', 1)
 s = s.replace('<circle cx="${p[60][0]}" cy="${p[60][1]}"', '<circle cx="${p[p.length-1][0]}" cy="${p[p.length-1][1]}"', 1)
 s = s.replace('risingx.co.kr', 'risingx.io')
+# v15: prices TBD + flexible billing
+for _a,_b in [("交易，就能自己養活訂閱","交易，就能自己抵扣方案費用"),("交易，就能自己养活订阅","交易，就能自己抵扣方案费用"),("거래하면 구독료가 해결됩니다","거래하면 이용료가 해결됩니다"),("讓訂閱價格維持在更低的水準","讓方案價格維持在更低的水準"),("让订阅价格维持在更低的水准","让方案价格维持在更低的水准"),("구독료를 낮게 유지합니다","이용료를 낮게 유지합니다")]:
+    s = s.replace(_a,_b)
+
+s = s.replace('<div class="tog"><button class="on" data-b="m" data-t="monthly"></button><button data-b="y"><span data-t="yearly"></span><em data-t="save"></em></button></div>',
+  '<div class="bill rv"><b data-t="bill_t"></b><p data-t="bill_d"></p><div class="bchips"><span data-t="bill_1"></span><span data-t="bill_2"></span><span data-t="bill_3"></span><span data-t="bill_4"></span></div></div>')
+import re as _re
+s = _re.sub(r'<span class="pr" data-m="\d+" data-y="\d+">\$\d+</span><small data-t="per_mo"></small>', '<span class="pr tbd" data-t="p_tbd"></span>', s)
+s = s.replace('<p class="pnote" data-t="price_note"></p>', '')
+s = s.replace('<div class="cov"><i id="covb" style="width:0"></i></div><p style="margin-top:8px;font-size:14px;color:var(--mu)"><b id="covp" style="color:var(--tx)"></b> <span data-t="cover"></span></p>',
+  '<p style="margin-top:8px;font-size:14px;color:var(--mu)" data-t="pay_cov2"></p>')
+s = s.replace(';const c=Math.min(100,Math.round(pb/49*100));covb.style.width=Math.min(100,c)+"%";covp.textContent=c+"%"}', '}')
+s = s.replace('document.querySelectorAll(".pr").forEach(p=>p.textContent="$"+p.dataset[b.dataset.b])', '0')
+s = s.replace('</style>', '.bill{max-width:760px;margin:22px auto 28px;padding:18px 22px;border:1px solid var(--ln,rgba(255,255,255,.12));border-radius:14px;text-align:start}.bill b{font-size:16px}.bill p{margin:6px 0 12px;color:var(--mu);font-size:14px;line-height:1.6}.bchips{display:flex;flex-wrap:wrap;gap:8px}.bchips span{padding:5px 12px;border-radius:999px;border:1px solid var(--lime);color:var(--lime);font-size:13px}.pr.tbd{font-size:34px;letter-spacing:.02em}</style>', 1)
+
 
 s = s.replace('init=q||localStorage.getItem("rx_lang")||"en"', 'init=q||localStorage.getItem("rx_lang")||(()=>{const ok=LANGS.map(x=>x[0]);for(const n of (navigator.languages||[navigator.language||""])){const l=n.toLowerCase();if(/^zh-(tw|hk|mo)|hant/.test(l))return "zh-Hant";if(l.startsWith("zh"))return "zh-Hans";const c=l.split("-")[0];if(ok.includes(c))return c}return "en"})()', 1)
 s = s.replace('</style>', 'nav{padding-top:env(safe-area-inset-top)}.lm{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}.lm>*{max-height:100%;overflow-y:auto}#insm{padding-top:env(safe-area-inset-top)}@media (max-width:620px){.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}}</style>', 1)
