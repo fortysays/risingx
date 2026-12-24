@@ -496,3 +496,12 @@ K.update({
             "엔진은 7개의 알고리즘으로 움직입니다. 4개는 차트와 시그널로 공개되어 있고, 나머지 3개의 핵심 알고리즘은 지식재산권으로 보호됩니다."),
 "es1": ("Binance API connected since", "起串接幣安 API", "년부터 바이낸스 API 연동"),
 })
+
+# ---------- v8: replay stats = real December record ----------
+K.update({
+"rp_tp": ("Reached take-profit", "到達停利", "익절 도달"),
+"rp_sl": ("Exited at a loss", "虧損出場", "손실 종료"),
+"rp_demo": ("The chart is an illustration. The four numbers are the real December 2026 record (AI recommended coins, Meta and Alpha signals, +4% take-profit, data as of 24 Dec 10:21 KST). In the app, the replay uses each coin's real signal record.",
+            "K 線為示意圖；下方四個數字是 2026 年 12 月的實際紀錄（AI 推薦幣種、Meta 與 Alpha 訊號、+4% 停利，統計至 12/24 10:21 韓國時間）。App 內的回放使用各幣種的真實訊號紀錄。",
+            "차트는 예시이며, 아래 네 숫자는 2026년 12월 실제 기록입니다(AI 추천 코인, Meta·Alpha 시그널, +4% 익절, 12/24 10:21 KST 기준). 앱의 리플레이는 각 코인의 실제 시그널 기록을 씁니다."),
+})

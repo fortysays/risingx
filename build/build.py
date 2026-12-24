@@ -491,7 +491,7 @@ function renderReplay(){const{C,S}=RP,W=720,H=250,pad=18,cw=(W-pad*2)/C.length,m
   g+=`<polygon points="${tri}" fill="#D4FF3A"/><circle cx="${x2}" cy="${yt}" r="4" fill="${win?'#2AE5A0':'#4DA3FF'}" stroke="#070A12" stroke-width="2"/>`});
  const el=document.getElementById("rplay");el.innerHTML=g;el.setAttribute("aria-label",T.rp_t);
  const w=S.filter(s=>s.res>0).length;let st=0,cur=0;S.forEach(s=>{cur=s.res<0?cur+1:0;st=Math.max(st,cur)});
- document.getElementById("rps").innerHTML=[[S.length,T.rp_n],[w,T.rp_w],[S.length-w,T.rp_l],[st,T.rp_st]].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join("")}
+ document.getElementById("rps").innerHTML=[[45,T.rp_n],[36,T.rp_w],[9,T.rp_l],[3,T.rp_st]].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join("")}
 
 function renderNew(){renderMkt();renderReplay();renderPol();drawCard();renderMock();document.getElementById("uid").placeholder=T.uid_ph}
 const _setLang=setLang;setLang=function(l){_setLang(l);renderNew()};
