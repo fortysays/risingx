@@ -569,15 +569,16 @@ for _a,_b in [("交易，就能自己養活訂閱","交易，就能自己抵扣�
     s = s.replace(_a,_b)
 
 s = s.replace('<div class="tog"><button class="on" data-b="m" data-t="monthly"></button><button data-b="y"><span data-t="yearly"></span><em data-t="save"></em></button></div>',
-  '<div class="bill rv"><b data-t="bill_t"></b><p data-t="bill_d"></p><div class="bchips"><span data-t="bill_1"></span><span data-t="bill_2"></span><span data-t="bill_3"></span><span data-t="bill_4"></span></div></div>')
+  '<div class="bill rv"><b data-t="bill_t"></b><p data-t="bill_d"></p><div class="bgrid"><div><b data-t="bl1t"></b><span data-t="bl1d"></span></div><div><b data-t="bl2t"></b><span data-t="bl2d"></span></div><div><b data-t="bl3t"></b><span data-t="bl3d"></span></div><div><b data-t="bl4t"></b><span data-t="bl4d"></span></div><div><b data-t="bl5t"></b><span data-t="bl5d"></span></div></div></div>')
 import re as _re
 s = _re.sub(r'<span class="pr" data-m="\d+" data-y="\d+">\$\d+</span><small data-t="per_mo"></small>', '<span class="pr tbd" data-t="p_tbd"></span>', s)
 s = s.replace('<p class="pnote" data-t="price_note"></p>', '')
 s = s.replace('<div class="cov"><i id="covb" style="width:0"></i></div><p style="margin-top:8px;font-size:14px;color:var(--mu)"><b id="covp" style="color:var(--tx)"></b> <span data-t="cover"></span></p>',
-  '<p style="margin-top:8px;font-size:14px;color:var(--mu)" data-t="pay_cov2"></p>')
+  '<p style="margin-top:8px;font-size:14px;color:var(--mu)" data-t="pay_cov2"></p><p class="pbn" data-t="pb_note"></p>')
+s = s.replace('<span data-t="est" style="color:var(--mu);font-size:14px"></span>', '<span data-t="est" style="color:var(--mu);font-size:14px"></span> <em class="pbt" data-t="pb_tag"></em>', 1)
 s = s.replace(';const c=Math.min(100,Math.round(pb/49*100));covb.style.width=Math.min(100,c)+"%";covp.textContent=c+"%"}', '}')
 s = s.replace('document.querySelectorAll(".pr").forEach(p=>p.textContent="$"+p.dataset[b.dataset.b])', '0')
-s = s.replace('</style>', '.bill{max-width:760px;margin:22px auto 28px;padding:18px 22px;border:1px solid var(--ln,rgba(255,255,255,.12));border-radius:14px;text-align:start}.bill b{font-size:16px}.bill p{margin:6px 0 12px;color:var(--mu);font-size:14px;line-height:1.6}.bchips{display:flex;flex-wrap:wrap;gap:8px}.bchips span{padding:5px 12px;border-radius:999px;border:1px solid var(--lime);color:var(--lime);font-size:13px}.pr.tbd{font-size:34px;letter-spacing:.02em}</style>', 1)
+s = s.replace('</style>', '.bill{max-width:1000px;margin:22px auto 28px;padding:18px 22px;border:1px solid var(--ln,rgba(255,255,255,.12));border-radius:14px;text-align:start}.bill b{font-size:16px}.bill p{margin:6px 0 12px;color:var(--mu);font-size:14px;line-height:1.6}.bgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.bgrid>div{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03)}.bgrid b{display:block;font-size:14px;color:var(--lime);margin-bottom:4px}.bgrid span{font-size:12.5px;color:var(--mu);line-height:1.5}@media(max-width:820px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrid>div:last-child{grid-column:1/-1}}.pbt{font-style:normal;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--amb);color:var(--amb);margin-inline-start:6px;vertical-align:2px}.pbn{margin-top:10px;font-size:12px;line-height:1.55;color:var(--mu);opacity:.85}.pr.tbd{font-size:34px;letter-spacing:.02em}</style>', 1)
 
 
 s = s.replace('init=q||localStorage.getItem("rx_lang")||"en"', 'init=q||localStorage.getItem("rx_lang")||(()=>{const ok=LANGS.map(x=>x[0]);for(const n of (navigator.languages||[navigator.language||""])){const l=n.toLowerCase();if(/^zh-(tw|hk|mo)|hant/.test(l))return "zh-Hant";if(l.startsWith("zh"))return "zh-Hans";const c=l.split("-")[0];if(ok.includes(c))return c}return "en"})()', 1)
