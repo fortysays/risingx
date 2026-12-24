@@ -44,7 +44,7 @@ for lg in D:
     if D[lg][ri]: D[lg][ri] = D[lg][ri].replace('300+', '370+')
 s = s[:ks + 12] + ' '.join(keys) + s[ke:]
 di = s.find('const D='); dj = s.find('};\nconst LANGS', di)
-D.pop('ko', None)  # service is for markets outside Korea
+# ko kept as hidden language (reachable only via ?lang=ko, not in menu or auto-detect)
 s = s[:di + 8] + json.dumps(D, ensure_ascii=False) + s[dj + 1:]
 # fall back to English for languages that do not yet have the new strings
 s = s.replace('KEYS.forEach((k,i)=>T[k]=D[l][i]);', 'KEYS.forEach((k,i)=>T[k]=D[l][i]??D.en[i]);')
@@ -459,7 +459,6 @@ CSS += '''/* v13: install */
 rep('@media (prefers-reduced-motion:reduce)', CSS + '@media (prefers-reduced-motion:reduce)')
 
 # ---------- JS ----------
-POL.pop('ko', None)
 JS = '''<script>
 const POL=''' + json.dumps(POL, ensure_ascii=False) + ''';
 function polOf(){return POL[L]||POL.en}
@@ -596,7 +595,9 @@ s = s.replace('</style>', """
 </style>""", 1)
 s = s.replace('function renderNew(){', 'function renderNew(){const eql=document.getElementById("eql");if(eql)eql.textContent=T.eq_lbl;document.querySelectorAll(".tw").forEach(w=>{let n=w.nextElementSibling;if(!n||!n.classList.contains("swipe")){n=document.createElement("p");n.className="swipe";w.after(n)}n.textContent="← "+T.swipe+" →"});', 1)
 s = s.replace('["ko","한국어","KO"],', '')
-s = s.replace('if(!D[l])l="en";', 'if(!D[l]||l==="ko")l="en";')
+s = s.replace('if(!D[l])l="en";', 'if(!D[l])l="en";')
+s = s.replace('document.getElementById("lcur").textContent=LANGS.find(x=>x[0]===l)[2];', 'document.getElementById("lcur").textContent=(LANGS.find(x=>x[0]===l)||[0,0,"KO"])[2];')
+s = s.replace('init=q||localStorage.getItem("rx_lang")||', 'init=q||((x=>x==="ko"?null:x)(localStorage.getItem("rx_lang")))||')
 s = s.replace('<a class="btn bg" href="#practice" data-t="cta_practice"></a></div>', '<a class="btn bg" href="#practice" data-t="cta_practice"></a><a class="btn bg" href="#" data-ins><span data-t="ins_btn"></span> ⤓</a></div>', 1)
 s = s.replace('<div><b>17</b>LANG</div><div><b>300+</b>MARKETS</div>', '<div><b>16</b>LANG</div><div><b>370+</b>MARKETS</div>', 1)
 s = s.replace('17 languages.', '16 languages.')
