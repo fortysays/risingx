@@ -456,3 +456,32 @@ _tp = POL
 _tp["zh-Hant"][5][1][1] = "免費體驗每日由 Radar 從幣安合約全部幣種中，選出 3 個趨勢最明確的幣種；處於橫盤的幣種標示「橫盤中」，AI 暫停發出訊號。"
 _tp["ko"][5][1][1] = "무료 체험 코인은 매일 Radar가 바이낸스 선물 전 종목 중 추세가 가장 뚜렷한 3개를 고릅니다. 횡보 중인 코인은 '횡보 중'으로 표시하고 AI가 시그널을 멈춥니다."
 _tp["en"][5][1][1] = "Each day Radar picks, from all Binance futures coins, the 3 with the clearest trend for the free trial. Ranging coins are marked 'Ranging' and the AI sends no signals on them."
+
+# ---------- v6: public signal record (data as of 2026-12-24 10:21 KST) ----------
+K.update({
+"rc_t": ("Signal record, losses included", "訊號成績：公開紀錄，包括虧損", "시그널 성적: 손실 포함 공개 기록"),
+"rc_scope": ("AI recommended coins · Meta and Alpha signals · 1 Oct – 24 Dec 2026", "AI 推薦幣種 · Meta 與 Alpha 訊號 · 2026/10/01 – 12/24", "AI 추천 코인 · Meta·Alpha 시그널 · 2026/10/01 – 12/24"),
+"rc_win": ("win rate", "勝率", "승률"),
+"rc_n": ("signals closed", "筆已結束的訊號", "건 종료된 시그널"),
+"rc_wl": ("238 take-profits · 65 losses", "238 筆停利 · 65 筆虧損", "익절 238건 · 손실 65건"),
+"rc_m": ("By month", "按月份", "월별"),
+"rc_oct": ("Oct · 158 signals", "10 月 · 158 筆", "10월 · 158건"),
+"rc_nov": ("Nov · 100 signals", "11 月 · 100 筆", "11월 · 100건"),
+"rc_dec": ("Dec · 45 signals", "12 月 · 45 筆", "12월 · 45건"),
+"rc_by": ("By signal", "按訊號", "시그널별"),
+"rc_alpha": ("Alpha LL / SS · 218 signals", "Alpha LL / SS · 218 筆", "Alpha LL / SS · 218건"),
+"rc_meta": ("Meta S1–S3 · 85 signals", "Meta S1–S3 · 85 筆", "Meta S1–S3 · 85건"),
+"rc_honest": ("The other side of the record", "成績的另一面", "성적의 다른 면"),
+"rc_h1": ("Average take-profit +3.8%", "平均停利 +3.8%", "평균 익절 +3.8%"),
+"rc_h2": ("Average loss −7.8%", "平均虧損 −7.8%", "평균 손실 −7.8%"),
+"rc_h3": ("Longest losing streak: 3", "最長連續虧損 3 筆", "최장 연속 손실 3건"),
+"rc_h4": ("Losses are larger than wins on average, which is why the stop line and Guardian matter.", "虧損的平均幅度比停利大，所以停損線與 Guardian 風控很重要。", "평균 손실폭이 익절보다 크기 때문에 손절선과 Guardian이 중요합니다."),
+"rc_rule": ("How it is counted: after entry, reaching +4% counts as a take-profit (+2% for S1–S3 from 12 Nov). If not reached, the trade closes at the opposite signal. If the take-profit and the stop are touched in the same candle, it counts as a loss. Fees and leverage are not included. Open signals are excluded. Data as of 24 Dec 2026, 10:21 KST.",
+            "計算方式：進場後先到 +4% 算停利（S1–S3 自 11/12 起為 +2%）；沒到就在反向訊號出場，按實際結果計算。同一根 K 線同時碰到停利與停損時，算作虧損。未計手續費與槓桿，進行中的訊號不計入。統計時間 2026/12/24 10:21（韓國時間）。",
+            "계산 방식: 진입 후 +4%에 먼저 닿으면 익절(S1–S3는 11/12부터 +2%), 닿지 못하면 반대 시그널에서 종료하고 실제 결과로 계산합니다. 같은 봉에서 익절과 손절이 함께 닿으면 손실로 봅니다. 수수료·레버리지 미포함, 진행 중인 시그널은 제외. 기준 2026/12/24 10:21 KST."),
+"rc_src": ("From the signal source", "訊號源截圖", "시그널 원본 화면"),
+"rc_bank": ("BANK · SS · 23 Dec 17:00 · reached +4% take-profit", "BANK · SS · 12/23 17:00 · 到達 +4% 停利", "BANK · SS · 12/23 17:00 · +4% 익절 도달"),
+"rc_fil": ("FIL · SS · 20 Dec 03:00 · closed at the opposite signal, −0.5%", "FIL · SS · 12/20 03:00 · 反向訊號出場，−0.5%", "FIL · SS · 12/20 03:00 · 반대 시그널 종료, −0.5%"),
+"rc_note": ("Past results do not indicate future returns. This is not investment advice.", "過往成績不代表未來收益，不構成投資建議。", "과거 성과가 미래 수익을 보장하지 않으며, 투자 자문이 아닙니다."),
+"es3": ("years of price data in the model", "年幣價波動大數據", "년간의 가격 변동 데이터"),
+})

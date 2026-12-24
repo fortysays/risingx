@@ -206,6 +206,27 @@ ENGINE = '''
 <div class="kp"><span><b class="big">9</b><span data-t="es3"></span></span></div>
 <div class="kp"><span><b class="big">40,000+</b><span data-t="es4"></span></span></div>
 </div>
+<div class="panel rv rec" style="margin-top:16px"><div class="ivh"><h3 class="ph" style="margin:0" data-t="rc_t"></h3></div>
+<p class="pnote" style="text-align:start;margin-top:4px" data-t="rc_scope"></p>
+<div class="rcg">
+<div class="rch"><b>78.5%</b><span data-t="rc_win"></span><em>303 <span data-t="rc_n"></span></em><em data-t="rc_wl"></em></div>
+<div><h4 class="sh4" data-t="rc_m"></h4>
+<div class="bar"><span data-t="rc_oct"></span><i style="--w:79.1%"></i><b>79.1%</b></div>
+<div class="bar"><span data-t="rc_nov"></span><i style="--w:77%"></i><b>77.0%</b></div>
+<div class="bar"><span data-t="rc_dec"></span><i style="--w:80%"></i><b>80.0%</b></div>
+<h4 class="sh4" data-t="rc_by"></h4>
+<div class="bar"><span data-t="rc_alpha"></span><i style="--w:79.8%"></i><b>79.8%</b></div>
+<div class="bar"><span data-t="rc_meta"></span><i style="--w:75.3%"></i><b>75.3%</b></div></div>
+<div class="rcx"><h4 class="sh4" style="margin-top:0" data-t="rc_honest"></h4>
+<p class="up" data-t="rc_h1"></p><p class="dn" data-t="rc_h2"></p><p class="dn" data-t="rc_h3"></p><small data-t="rc_h4"></small></div>
+</div>
+<p class="pnote" style="text-align:start" data-t="rc_rule"></p>
+<h4 class="sh4" data-t="rc_src"></h4>
+<div class="shots">
+<figure><img src="img/rec_bank.jpg" alt="BANKUSDT" loading="lazy"><figcaption class="up" data-t="rc_bank"></figcaption></figure>
+<figure><img src="img/rec_fil.jpg" alt="FILUSDT" loading="lazy"><figcaption class="dn" data-t="rc_fil"></figcaption></figure>
+</div>
+<p class="pnote" style="text-align:start" data-t="rc_note"></p></div>
 <div class="panel rv" style="margin-top:16px"><h3 class="ph" data-t="pp_t"></h3>
 <div class="pipe">
 <div><i>01</i><b data-t="pp1t"></b><p data-t="pp1d"></p></div>
@@ -351,7 +372,21 @@ CSS = '''
 @media (max-width:980px){.paths,.ivg,.eg2,.inc,.lg2,.bind{grid-template-columns:1fr}.plans.p4{grid-template-columns:1fr 1fr}.pols{grid-template-columns:1fr 1fr}.k5{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:620px){.plans.p4,.pols,.mods{grid-template-columns:1fr}.k5{grid-template-columns:1fr 1fr}.k5 .hl{grid-column:span 2}.path h3{font-size:20px}.bind{padding:22px}}
 '''
-CSS += '''/* v5: engine */
+CSS += '''/* v6: record */
+.rcg{display:grid;grid-template-columns:.7fr 1.3fr 1fr;gap:16px;margin-top:14px;align-items:start}
+.rch{padding:18px;border-radius:18px;background:rgba(212,255,58,.07);border:1px solid rgba(212,255,58,.3)}
+.rch b{display:block;font-family:var(--fm);font-weight:500;font-size:52px;line-height:1;color:var(--lime)}.rch span{font-weight:800;font-size:14px}
+.rch em{display:block;font-style:normal;color:var(--mu);font-size:13px;margin-top:8px}
+.bar{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;font-size:13px;margin:6px 0}.bar span{color:var(--mu)}
+.bar i{height:8px;border-radius:4px;background:rgba(255,255,255,.07);position:relative;overflow:hidden}.bar i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--up);border-radius:4px}
+.bar b{font-family:var(--fm);font-weight:500;text-align:end}
+.rcx{padding:16px;border-radius:18px;background:rgba(255,255,255,.04)}.rcx p{font-weight:800;font-size:15px;margin:4px 0}.rcx small{display:block;color:var(--mu);font-size:12.5px;margin-top:8px;line-height:1.55}
+.up{color:var(--up)}.dn{color:#FF6B81}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}.shots figure{margin:0}.shots img{width:100%;display:block;border-radius:12px;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;font-weight:700;margin-top:6px}
+@media (max-width:980px){.rcg{grid-template-columns:1fr}.shots{grid-template-columns:1fr}}
+@media (max-width:620px){.bar{grid-template-columns:110px 1fr 48px}}
+/* v5: engine */
 .est{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}.est .kp>span{display:block;color:var(--mu);font-size:13px}
 .est .big{display:block;font-family:var(--fm);font-weight:500;font-size:34px;color:var(--lime);margin-bottom:4px}
 .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
