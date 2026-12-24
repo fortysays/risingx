@@ -694,13 +694,14 @@ s = s.replace('</style>', '.rvl{display:flex;flex-wrap:wrap;align-items:center;g
   '.rvdot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(190,255,80,.6);animation:rvp 1.8s infinite}'
   '@keyframes rvp{0%{box-shadow:0 0 0 0 rgba(190,255,80,.55)}70%{box-shadow:0 0 0 9px rgba(190,255,80,0)}100%{box-shadow:0 0 0 0 rgba(190,255,80,0)}}'
   '.rvsb{padding:8px 14px;font-size:13px}.rvrv{font-size:12px;color:var(--mu);margin:4px 0 0}'
-  '.rvg figure.live figcaption b{color:var(--tx,#fff);font-weight:700}.rvg figure.live figcaption i{display:block;font-style:normal;margin-top:3px;color:var(--mu)}</style>', 1)
+  '.rvg figure.live figcaption b{color:var(--tx,#fff);font-weight:700}.rvg figure.live figcaption i{display:block;font-style:normal;margin-top:3px;color:var(--mu)}.rvg figure.live figcaption .rvsig{display:block;margin-top:4px;font-size:11.5px;color:var(--lime);font-weight:600}</style>', 1)
 LIVE_JS = ('<script>(function(){const F="%s";let n=0;const L=document.getElementById("rvlt");'
   'const lab=()=>{if(L)L.textContent=n>0?T.rv_live.replace("{n}",n):T.rv_live0};lab();'
   'const o=window.setLang;window.setLang=function(l){o(l);lab()};'
   'fetch(F).then(r=>r.json()).then(j=>{n=j.today||0;lab();const g=document.querySelector("#reviews .rvg");if(!g||!j.items||!j.items.length)return;'
   'j.items.slice(0,8).reverse().forEach(it=>{const f=document.createElement("figure");f.className="live";const im=document.createElement("img");im.src=it.img;im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";'
   'im.onerror=()=>f.remove();const c=document.createElement("figcaption");const b=document.createElement("b");b.textContent=[it.coin,it.side==="S"?"Short":"Long",it.pct].filter(Boolean).join(" · ");c.append(b," ",it.d||"");'
+  'if(it.sig){const s=document.createElement("span");s.className="rvsig";s.textContent="⏱ "+it.sig+" KST"+(it.st?" · "+it.st:"");c.append(s)}'
   'if(it.q){const q=document.createElement("i");q.textContent="“"+it.q+"”";c.append(q)}f.append(im,c);g.prepend(f)});'
   'const all=g.querySelectorAll("figure");for(let k=8;k<all.length;k++)all[k].remove()}).catch(()=>{})})();</script>')
 s = s.replace('</body>', LIVE_JS % FEED + '</body>', 1)
