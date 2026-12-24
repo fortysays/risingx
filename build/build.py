@@ -54,6 +54,8 @@ def rep(old, new, count=1):
     assert s.count(old) >= 1, old[:80]
     s = s.replace(old, new, count)
 
+rep('<span style="color:#F0B90B">BINANCE</span><span style="color:#F7A600">BYBIT</span><span style="color:#fff">OKX</span><span style="color:#24AE8F">BITGET</span><span style="color:#00D4AA">BINGX</span>',
+    '<span style="color:#F0B90B">BINANCE</span><span style="color:#fff">OKX</span><span style="color:#2A6BFF">BINGX</span><span style="color:#FF8A00">DEEPCOIN</span><span style="color:#2354E6">GATE</span>')
 # ---------- nav + tab bar ----------
 rep('<a href="#payback" data-t="nav_payback"></a><a href="#pricing" data-t="nav_pricing"></a><a href="#partners" data-t="nav_partners"></a>',
     '<a href="#pricing" data-t="nav_pricing"></a><a href="#earn" data-t="nav_earn"></a><a href="#partners" data-t="nav_partners"></a>')
@@ -107,7 +109,7 @@ PRICING = '''<section id="pricing"><div class="wrap" style="text-align:center">
 <ol class="bsteps"><li data-t="b1"></li><li data-t="b2"></li><li data-t="b3"></li></ol>
 <p class="bnote" data-t="bind_note"></p></div>
 <div class="bbox">
-<div class="exs" id="exs"><button class="on">BINANCE</button><button>BYBIT</button><button>OKX</button><button>BITGET</button><button>BINGX</button></div>
+<div class="exs" id="exs"><button class="on">BINANCE</button><button>OKX</button><button>BINGX</button><button>DEEPCOIN</button><button>GATE</button></div>
 <a class="btn bg" style="width:100%;margin-top:12px" href="#" onclick="return false"><span data-t="b2"></span> ↗</a>
 <div class="uidrow"><input id="uid" inputmode="numeric" maxlength="12" autocomplete="off"><button class="btn bp" id="uidgo" data-t="verify_btn"></button></div>
 <div class="vr" id="uidres" style="display:none"></div>
