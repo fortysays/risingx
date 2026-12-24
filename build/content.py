@@ -505,3 +505,16 @@ K.update({
             "K 線為示意圖；下方四個數字是 2026 年 12 月的實際紀錄（AI 推薦幣種、Meta 與 Alpha 訊號、+4% 停利，統計至 12/24 10:21 韓國時間）。App 內的回放使用各幣種的真實訊號紀錄。",
             "차트는 예시이며, 아래 네 숫자는 2026년 12월 실제 기록입니다(AI 추천 코인, Meta·Alpha 시그널, +4% 익절, 12/24 10:21 KST 기준). 앱의 리플레이는 각 코인의 실제 시그널 기록을 씁니다."),
 })
+
+# ---------- v9: 4 open principles + 3 protected algorithms ----------
+K.update({
+"al_t": ("7 algorithms: 4 open, 3 protected", "7 套演算法：4 套公開，3 套受保護", "7개 알고리즘: 4개 공개, 3개 보호"),
+"al_d": ("We open the four principles so you know what the AI looks at. The three core algorithms that turn them into an order-ready signal are protected as intellectual property.",
+         "我們公開四項原理，讓你知道 AI 在看什麼；把它們轉成可直接掛單訊號的三套核心演算法，受知識產權保護。",
+         "AI가 무엇을 보는지 알 수 있도록 4가지 원리를 공개합니다. 이를 바로 주문 가능한 시그널로 바꾸는 3개의 핵심 알고리즘은 지식재산권으로 보호됩니다."),
+"a1t": ("Market direction", "市場動向", "시장 방향"), "a1d": ("Which way the market is moving, coin by coin, every hour", "每小時判斷每個幣種往哪個方向走", "매시간 코인별 방향 판단"),
+"a2t": ("Buying and selling pressure", "買賣壓力", "매수·매도 압력"), "a2d": ("Where selling pressure builds and where buying opportunities open", "辨識賣壓累積的位置與買入機會", "매도 압력이 쌓이는 곳과 매수 기회 포착"),
+"a3t": ("Volatility", "波動性分析", "변동성 분석"), "a3d": ("How far price is likely to swing, which sets the stop and the take-profit", "估算價格可能的波動幅度，決定停損與停利的位置", "가격 변동폭을 추정해 손절·익절 위치를 정함"),
+"a4t": ("Pattern recognition", "型態辨識", "패턴 인식"), "a4d": ("Finds repeating patterns in years of data and simplifies them into one signal", "從多年數據中找出重複出現的型態，簡化成一個訊號", "수년간 데이터에서 반복 패턴을 찾아 하나의 시그널로 단순화"),
+"a_lock": ("Core algorithm", "核心演算法", "핵심 알고리즘"), "a_ip": ("IP protected · not disclosed", "知識產權保護 · 不公開", "지식재산권 보호 · 비공개"),
+})

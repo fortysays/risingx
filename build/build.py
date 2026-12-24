@@ -234,12 +234,17 @@ ENGINE = '''
 <div><i>03</i><b data-t="pp3t"></b><p data-t="pp3d"></p></div>
 <div class="on"><i>04</i><b data-t="pp4t"></b><p data-t="pp4d"></p></div>
 </div></div>
+<div class="panel rv" style="margin-top:16px"><h3 class="ph" data-t="al_t"></h3><p class="lead" style="font-size:14px;margin:-4px 0 14px" data-t="al_d"></p>
+<div class="alg">
+<div><i>01</i><b data-t="a1t"></b><p data-t="a1d"></p></div><div><i>02</i><b data-t="a2t"></b><p data-t="a2d"></p></div>
+<div><i>03</i><b data-t="a3t"></b><p data-t="a3d"></p></div><div><i>04</i><b data-t="a4t"></b><p data-t="a4d"></p></div>
+<div class="lk"><i>05</i><b data-t="a_lock"></b><p data-t="a_ip"></p></div><div class="lk"><i>06</i><b data-t="a_lock"></b><p data-t="a_ip"></p></div><div class="lk"><i>07</i><b data-t="a_lock"></b><p data-t="a_ip"></p></div>
+</div></div>
 <div class="panel rv" style="margin-top:16px"><h3 class="ph" data-t="hs_t"></h3>
 <div class="hst">
 <div><b>2016</b><span data-t="h16"></span></div><div class="k"><b>2017</b><span data-t="h17"></span></div><div><b>2019</b><span data-t="h19"></span></div>
 <div><b>2022</b><span data-t="h22"></span></div><div><b>2023</b><span data-t="h23"></span></div><div><b>2024</b><span data-t="h24"></span></div><div class="k"><b>2026</b><span data-t="h26"></span></div>
 </div>
-<p class="algo" data-t="en_algo"></p>
 <p class="pnote" style="text-align:start" data-t="en_team"></p>
 <p class="pnote" style="text-align:start;margin-top:6px" data-t="en_note"></p></div>
 </div></section>
@@ -374,6 +379,13 @@ CSS = '''
 @media (max-width:620px){.plans.p4,.pols,.mods{grid-template-columns:1fr}.k5{grid-template-columns:1fr 1fr}.k5 .hl{grid-column:span 2}.path h3{font-size:20px}.bind{padding:22px}}
 '''
 CSS += '''/* v6: record */
+.alg{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.alg div{padding:14px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.alg i{font-style:normal;font-family:var(--fm);font-size:11px;color:var(--cyan)}.alg b{display:block;font-size:14px;margin:6px 0 4px}.alg p{font-size:12px;color:var(--mu);line-height:1.5}
+.alg .lk{background:repeating-linear-gradient(135deg,rgba(212,255,58,.05) 0 8px,transparent 8px 16px);border-color:rgba(212,255,58,.35)}
+.alg .lk b::before{content:"🔒 ";}.alg .lk p{color:var(--lime);font-weight:700}
+@media (max-width:980px){.alg{grid-template-columns:repeat(4,1fr)}}@media (max-width:620px){.alg{grid-template-columns:1fr 1fr}}
+
 .shw{position:relative}.mkr{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--lime);border-radius:50%;box-shadow:0 0 0 4px rgba(212,255,58,.18)}
 .mkr.o{border-color:#FF6B81;box-shadow:0 0 0 4px rgba(255,107,129,.18)}
 .mkr em{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--lime);color:#0b0f00}
