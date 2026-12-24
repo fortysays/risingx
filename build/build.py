@@ -223,8 +223,8 @@ ENGINE = '''
 <p class="pnote" style="text-align:start" data-t="rc_rule"></p>
 <h4 class="sh4" data-t="rc_src"></h4>
 <div class="shots">
-<figure><img src="img/rec_bank.jpg" alt="BANKUSDT" loading="lazy"><figcaption class="up" data-t="rc_bank"></figcaption></figure>
-<figure><img src="img/rec_fil.jpg" alt="FILUSDT" loading="lazy"><figcaption class="dn" data-t="rc_fil"></figcaption></figure>
+<figure><div class="shw"><img src="img/rec_bank.jpg" alt="BANKUSDT Alpha chart" loading="lazy"><i class="mkr" style="left:78.3%;top:44.7%"><em data-t="mk_in"></em></i></div><figcaption class="up" data-t="rc_bank"></figcaption></figure>
+<figure><div class="shw"><img src="img/rec_fil.jpg" alt="FILUSDT Alpha chart" loading="lazy"><i class="mkr" style="left:29.1%;top:32.6%"><em data-t="mk_in"></em></i><i class="mkr o" style="left:40.6%;top:49.9%"><em data-t="mk_out"></em></i></div><figcaption class="dn" data-t="rc_fil"></figcaption></figure>
 </div>
 <p class="pnote" style="text-align:start" data-t="rc_note"></p></div>
 <div class="panel rv" style="margin-top:16px"><h3 class="ph" data-t="pp_t"></h3>
@@ -239,6 +239,7 @@ ENGINE = '''
 <div><b>2016</b><span data-t="h16"></span></div><div class="k"><b>2017</b><span data-t="h17"></span></div><div><b>2019</b><span data-t="h19"></span></div>
 <div><b>2022</b><span data-t="h22"></span></div><div><b>2023</b><span data-t="h23"></span></div><div><b>2024</b><span data-t="h24"></span></div><div class="k"><b>2026</b><span data-t="h26"></span></div>
 </div>
+<p class="algo" data-t="en_algo"></p>
 <p class="pnote" style="text-align:start" data-t="en_team"></p>
 <p class="pnote" style="text-align:start;margin-top:6px" data-t="en_note"></p></div>
 </div></section>
@@ -373,6 +374,12 @@ CSS = '''
 @media (max-width:620px){.plans.p4,.pols,.mods{grid-template-columns:1fr}.k5{grid-template-columns:1fr 1fr}.k5 .hl{grid-column:span 2}.path h3{font-size:20px}.bind{padding:22px}}
 '''
 CSS += '''/* v6: record */
+.shw{position:relative}.mkr{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid var(--lime);border-radius:50%;box-shadow:0 0 0 4px rgba(212,255,58,.18)}
+.mkr.o{border-color:#FF6B81;box-shadow:0 0 0 4px rgba(255,107,129,.18)}
+.mkr em{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--lime);color:#0b0f00}
+.mkr.o em{background:#FF6B81;color:#fff;bottom:auto;top:calc(100% + 4px)}
+.algo{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(51,225,255,.07);font-size:14px;font-weight:700;line-height:1.55}
+
 .rcg{display:grid;grid-template-columns:.7fr 1.3fr 1fr;gap:16px;margin-top:14px;align-items:start}
 .rch{padding:18px;border-radius:18px;background:rgba(212,255,58,.07);border:1px solid rgba(212,255,58,.3)}
 .rch b{display:block;font-family:var(--fm);font-weight:500;font-size:52px;line-height:1;color:var(--lime)}.rch span{font-weight:800;font-size:14px}

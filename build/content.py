@@ -485,3 +485,14 @@ K.update({
 "rc_note": ("Past results do not indicate future returns. This is not investment advice.", "過往成績不代表未來收益，不構成投資建議。", "과거 성과가 미래 수익을 보장하지 않으며, 투자 자문이 아닙니다."),
 "es3": ("years of price data in the model", "年幣價波動大數據", "년간의 가격 변동 데이터"),
 })
+
+# ---------- v7: RisingX screenshots + 7 algorithms ----------
+K.update({
+"rc_src": ("Screenshots from the RisingX Alpha chart", "RisingX Alpha 圖表實際截圖", "RisingX Alpha 차트 실제 화면"),
+"mk_in": ("Entry", "進場", "진입"),
+"mk_out": ("Exit", "出場", "종료"),
+"en_algo": ("The engine runs 7 algorithms: 4 are open in the charts and signals you use, and 3 core algorithms are protected as intellectual property.",
+            "整套引擎共有 7 套演算法：4 套公開呈現在你使用的圖表與訊號中，另外 3 套核心演算法受知識產權保護。",
+            "엔진은 7개의 알고리즘으로 움직입니다. 4개는 차트와 시그널로 공개되어 있고, 나머지 3개의 핵심 알고리즘은 지식재산권으로 보호됩니다."),
+"es1": ("Binance API connected since", "起串接幣安 API", "년부터 바이낸스 API 연동"),
+})
