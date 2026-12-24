@@ -35,6 +35,10 @@ for lg, c in col.items():
     D[lg] += [K[k][c] for k in new]
 D['zh-Hans'] += [hans['K'][k] for k in new]
 keys += new
+PF2 = {"en":"Telegram alerts","zh-Hans":"Telegram 提醒","zh-Hant":"Telegram 提醒","ja":"Telegram通知","ko":"텔레그램 알림","vi":"Thông báo Telegram","th":"แจ้งเตือน Telegram","id":"Notifikasi Telegram","ms":"Makluman Telegram","hi":"Telegram अलर्ट","ar":"تنبيهات Telegram","tr":"Telegram bildirimleri","ru":"Уведомления в Telegram","es":"Alertas por Telegram","pt":"Alertas no Telegram","fr":"Alertes Telegram","de":"Telegram-Alerts"}
+pi = keys.index('pf2')
+for lg in D:
+    if lg in PF2 and pi < len(D[lg]): D[lg][pi] = PF2[lg]
 ri = keys.index('radar')
 for lg in D:
     if D[lg][ri]: D[lg][ri] = D[lg][ri].replace('300+', '370+')

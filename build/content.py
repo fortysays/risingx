@@ -537,3 +537,10 @@ K.update({
 "h24": ("1% chart · copy-trading platform", "1% 圖表 · 跟單平台上線", "1% 차트 · 카피 트레이딩 플랫폼"),
 })
 K["h24"] = ("1% chart · Supercycl", "1% 圖表 · Supercycl 上線", "1% 차트 · Supercycl 출시")
+
+# ---------- v11: no LINE alerts ----------
+K.update({
+"f_st4": ("Telegram alerts", "Telegram 提醒", "텔레그램 알림"),
+"v_tg": ("Web · Telegram", "網頁・Telegram", "웹·텔레그램"),
+"f_pro4": ("Price and stop alerts (Telegram)", "到價與停損提醒（Telegram）", "가격·손절 도달 알림(텔레그램)"),
+})
