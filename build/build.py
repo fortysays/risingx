@@ -44,6 +44,20 @@ for lg in D:
     if D[lg][ri]: D[lg][ri] = D[lg][ri].replace('300+', '370+')
 s = s[:ks + 12] + ' '.join(keys) + s[ke:]
 di = s.find('const D='); dj = s.find('};\nconst LANGS', di)
+# other languages: full translations from build/i18n/<lang>.json (same order as en_src.json)
+import os as _os
+_I18N = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'i18n')
+_SRC = list(json.load(open(_os.path.join(_I18N, 'en_src.json'), encoding='utf-8')).keys())
+POL_I18N = {}
+for _lg in ['ja','vi','th','id','ms','hi','ar','tr','ru','es','pt','fr','de']:
+    _p = _os.path.join(_I18N, _lg + '.json')
+    if not _os.path.exists(_p) or _lg not in D: continue
+    _d = json.load(open(_p, encoding='utf-8'))
+    assert len(_d['s']) == len(_SRC), (_lg, len(_d['s']))
+    D[_lg] = D[_lg] + [None] * (len(keys) - len(D[_lg]))
+    for _k, _v in zip(_SRC, _d['s']):
+        D[_lg][keys.index(_k)] = _v
+    POL_I18N[_lg] = _d['pol']
 # ko kept as hidden language (reachable only via ?lang=ko, not in menu or auto-detect)
 s = s[:di + 8] + json.dumps(D, ensure_ascii=False) + s[dj + 1:]
 # fall back to English for languages that do not yet have the new strings
@@ -459,6 +473,8 @@ CSS += '''/* v13: install */
 rep('@media (prefers-reduced-motion:reduce)', CSS + '@media (prefers-reduced-motion:reduce)')
 
 # ---------- JS ----------
+for _lg, _p in POL_I18N.items():
+    POL[_lg] = _p
 JS = '''<script>
 const POL=''' + json.dumps(POL, ensure_ascii=False) + ''';
 function polOf(){return POL[L]||POL.en}

@@ -1,0 +1,74 @@
+[
+[
+"Partner Program Terms",
+[
+"Joining is free. There are no joining fees, deposits or inventory purchases.",
+"Revenue share has two sources only: real subscriptions from users you refer, and the fee rebates from their trading. Nothing is paid per head.",
+"Referrals are attributed by your personal link or code. Attribution windows and shares depend on your level and are set in the partner agreement and dashboard.",
+"Payouts are monthly once the minimum is reached. Shares from refunds, chargebacks or fraud are clawed back.",
+"Self-referral, fake accounts, fake traffic, spam and unauthorized brand advertising are prohibited.",
+"Breaking the Marketing & Compliance Code may lead to suspended payouts, a lower level or termination."
+]
+],
+[
+"Recommendation Rewards",
+[
+"A valid recommendation: your friend opens a new exchange account through your link and completes UID verification on RisingX.",
+"Rewards are signal service days or plan upgrades. They have no cash value and cannot be transferred.",
+"Tiers: 1 friend Starter +3 days; 3 friends Starter 1 month; 10 friends Pro 1 month; 30 friends Pro 3 months. Each round's dates and limits are announced on the campaign page.",
+"Multiple accounts of the same person, device or payout details count once.",
+"Abnormal activity, such as bulk sign-ups or fake UIDs, voids rewards and may end eligibility."
+]
+],
+[
+"Exchange Linking & Rebates",
+[
+"Only exchange accounts opened through the RisingX partner link can be linked. Existing accounts follow each exchange's rules.",
+"Rebates come from the exchange's fee share. The fee you pay does not increase.",
+"Linking reads your UID and volume statistics only. Trading permission is needed only for Autobot, and withdrawal permission is never requested.",
+"Partner exchanges and rebate terms may change, as set out in exchange terms and site notices."
+]
+],
+[
+"License Policy",
+[
+"Licensees may sell the signal service under their own brand, domain and interface. The engine, algorithms, models, data and trademarks remain owned by RisingX.",
+"Signals are provided only through the RisingX API, with a seat per user. Reverse engineering, resale or distribution outside the license is prohibited.",
+"Three levels: Partner, Brand license and Regional exclusive. Fees and shares are set in the license agreement.",
+"Licensee prices may not fall below the published floor price. Regional exclusivity requires an annual cooperation target; if it is missed, exclusivity may be withdrawn.",
+"Licensees handle local marketing, support and legal compliance, and must follow the RisingX Marketing & Compliance Code.",
+"A pilot with a few partners comes first; the program opens widely once contracts, console and settlement are proven."
+]
+],
+[
+"Marketing & Compliance Code",
+[
+"Never promise or imply guaranteed profit, capital protection or fixed returns.",
+"Promotions must carry a risk notice. Success stories must say that individual results are not a guarantee. Edited or fake screenshots are prohibited.",
+"Do not present the program as an investment product; promote the tools and the service itself.",
+"Where local law requires registration or a licence, partners and licensees must obtain it. Do not promote where such services are prohibited.",
+"Users must be 18 or older. Do not market to minors.",
+"Personal data is used only to provide the service and settle payouts, under the privacy policy."
+]
+],
+[
+"Trial Rules & Protection",
+[
+"The trial is counted in signals: linking an exchange gives 10 trial signals, valid for 30 days from activation. Days with no signals are not counted.",
+"Each day Radar picks, from all Binance futures coins, the 3 with the clearest trend for the free trial. Ranging coins are marked 'Ranging' and the AI sends no signals on them.",
+"Pulse picks (with the 1% take-profit zone) are open during the trial. The first order is a practice trade by default; switching to a real account is suggested after 2 practice take-profits.",
+"Make-good: if the first 3 trial signals all hit the stop, 5 more signals are added and you are invited to a live review class. Make-goods are signal credits only, have no cash value, and apply once per user.",
+"Risk control: during the trial, Guardian is on by default for real orders, capping losses at 1% of the account per trade and 3% per day. After 2 stops in a row, alerts pause for 6 hours.",
+"Transparency: on activation you see the full recent record, including stops and the longest losing streak, and a signal report every night. Every result states the period, the coins and whether it is practice or real. Past results do not indicate future returns."
+]
+],
+[
+"Risk Disclosure",
+[
+"Crypto and futures trading is highly risky. Prices can move sharply and you can lose all of your capital.",
+"RisingX provides AI market-analysis tools and reference signals, not investment advice. Trading decisions and results are your own.",
+"Past performance, including practice results, does not indicate future results.",
+"RisingX does not hold user funds, trade on users' behalf or broker trades."
+]
+]
+]
