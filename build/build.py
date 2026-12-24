@@ -563,6 +563,7 @@ s = s.replace('(function(){let y=200,p=[];for(let i=0;i<=60;i++){y-= (Math.sin(i
 s = s.replace('font-size="11">EQUITY · 90D · DEMO</text>', 'font-size="11" id="eql"></text><text x="592" y="${p[p.length-1][1]-12}" text-anchor="end" fill="#D4FF3A" font-family="JetBrains Mono" font-size="13">+394.5%</text>', 1)
 s = s.replace('<circle cx="${p[60][0]}" cy="${p[60][1]}"', '<circle cx="${p[p.length-1][0]}" cy="${p[p.length-1][1]}"', 1)
 s = s.replace('risingx.co.kr', 'risingx.io')
+
 # v15: prices TBD + flexible billing
 for _a,_b in [("交易，就能自己養活訂閱","交易，就能自己抵扣方案費用"),("交易，就能自己养活订阅","交易，就能自己抵扣方案费用"),("거래하면 구독료가 해결됩니다","거래하면 이용료가 해결됩니다"),("讓訂閱價格維持在更低的水準","讓方案價格維持在更低的水準"),("让订阅价格维持在更低的水准","让方案价格维持在更低的水准"),("구독료를 낮게 유지합니다","이용료를 낮게 유지합니다")]:
     s = s.replace(_a,_b)
@@ -620,5 +621,27 @@ s = s.replace('<script>\nconst POL=', '''<div class="insbar" id="insbar"><img sr
 <p class="insok" id="insok" data-t="ins_ok"></p>
 <button class="btn bp" style="width:100%;margin-top:14px" id="insgo" data-t="ins_btn"></button></div></div>
 ''' + '<script>\nconst POL=', 1)
+
+# v16: survey feedback
+s = s.replace('<div class="ctas"><a class="btn bp" href="#pricing"><span data-t="start"></span> →</a><a class="btn bg" href="#practice" data-t="cta_practice"></a>',
+  '<div class="ctas"><a class="btn bp" href="#practice"><span data-t="cta_try"></span> →</a><a class="btn bg" href="#pricing" data-t="cta_plans"></a>', 1)
+s = s.replace('<div class="eyebrow">FREE · 10 SIGNALS</div><h3 data-t="bind_t">', '<div class="eyebrow" data-t="bind_opt"></div><h3 data-t="bind_t">', 1)
+s = s.replace('<p class="sub" data-t="hero_sub"></p>', '<p class="sub" data-t="hero_sub"></p>', 1)
+s = s.replace('<span data-t="ins_btn"></span> ⤓</a></div>', '<span data-t="ins_btn"></span> ⤓</a></div><p class="ctah" data-t="cta_hint"></p>', 1)
+# stop-loss visible on free & starter
+s = s.replace('<tr><th data-t="r_stop"></th><td class="n">—</td><td class="n">—</td><td class="hc y">✓</td>', '<tr><th data-t="r_stop"></th><td class="y">✓</td><td class="y">✓</td><td class="hc y">✓</td>', 1)
+# free plan button -> practice
+s = s.replace('<li data-t="f_free4"></li></ul><a class="btn bg" href="#bind" data-t="choose"></a>', '<li data-t="f_free4"></li></ul><a class="btn bg" href="#practice" data-t="choose_free"></a>', 1)
+# full numbers + never-do in proof section
+FX = ('<div class="fx rv"><h3 data-t="fx_t"></h3><div class="fxg">'
+      '<div><b>+364.2%</b><span data-t="fx_fee"></span></div>'
+      '<div><b style="color:var(--dn,#FF5A6E)">−66.1%</b><span data-t="fx_dd"></span></div>'
+      '<div><b>65 / 303</b><span data-t="fx_sl"></span></div></div><p data-t="fx_note"></p></div>'
+      '<div class="nt rv"><h3 data-t="nt_t"></h3><ul>' + ''.join(f'<li data-t="nt{i}"></li>' for i in range(1,7)) + '</ul></div>')
+s = s.replace('<div id="vres"></div></div>\n</div></div></section>', '<div id="vres"></div></div>\n</div>' + FX + '</div></section>', 1)
+# bind section: optional tag
+s = s.replace('<b data-t="bind_t"', '<b data-t="bind_t"', 1)
+s = s.replace('</style>', '.ctah{margin-top:12px;font-size:13px;color:var(--mu)}.fx,.nt{margin-top:18px;padding:20px 22px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.025)}.fx h3,.nt h3{font-size:17px;margin-bottom:12px}.fxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fxg div{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03)}.fxg b{display:block;font-size:26px;font-family:var(--mono,monospace)}.fxg span{font-size:13px;color:var(--mu)}.fx p{margin-top:12px;font-size:12.5px;color:var(--mu);line-height:1.6}.nt ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;list-style:none;padding:0;margin:0}.nt li{font-size:14px;line-height:1.5;padding-inline-start:22px;position:relative}.nt li:before{content:"✕";position:absolute;inset-inline-start:0;color:var(--dn,#FF5A6E);font-weight:800}@media(max-width:820px){.fxg{grid-template-columns:minmax(0,1fr)}.nt ul{grid-template-columns:minmax(0,1fr)}}</style>', 1)
+s = s.replace('<a class="btn bp nav-start" href="#pricing" data-t="start">', '<a class="btn bp nav-start" href="#practice" data-t="start">', 1)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'keys', len(keys))

@@ -618,3 +618,37 @@ K.update({
 "pb_tag": ("ILLUSTRATIVE", "示意估算", "예시 추정"),
 "pb_note": ("Illustrative only: monthly volume × 0.04% average fee × 40% payback rate (assumed). Actual payback depends on the exchange and your account tier and is settled by the exchange. This is not a promise of earnings.", "僅為示意估算：每月交易量 × 平均手續費 0.04% × 回饋比例 40%（假設值）。實際回饋依交易所與帳戶等級而定，以交易所結算為準，不構成任何收益承諾。", "예시 추정입니다: 월 거래량 × 평균 수수료 0.04% × 페이백 비율 40%(가정값). 실제 페이백은 거래소와 계정 등급에 따라 다르며 거래소 정산 기준입니다. 수익을 약속하지 않습니다."),
 })
+
+# v16: survey feedback (2026-12-24)
+K.update({
+"f_free2": ("Kibot line + stop-loss line: see where to enter and where to stop", "Kibot 線＋停損線：進場與停損位置都看得到", "Kibot 라인 + 손절선: 진입 위치와 손절 위치를 모두 확인"),
+"f_pro3": ("Alpha signals come with stop-loss lines too", "Alpha 訊號同樣附停損線", "Alpha 시그널에도 손절선 제공"),
+"v_o1": ("Direction + entry + stop", "方向 + 進場 + 停損", "방향 + 진입 + 손절"),
+"v_o3": ("+ Alpha mid-term", "+ Alpha 中期訊號", "+ Alpha 중기 시그널"),
+})
+K.update({
+"cta_try": ("Practice free — no sign-up", "免費模擬交易，免註冊", "무료 모의 거래, 가입 없이"),
+"cta_plans": ("See plans", "查看方案", "요금제 보기"),
+"cta_hint": ("No account, no exchange needed. Try every signal with $10,000 in virtual funds first.", "不用註冊、不用綁定交易所，先用 $10,000 虛擬資金試跟每一條訊號。", "가입도, 거래소 연결도 필요 없습니다. 가상 자금 $10,000으로 모든 시그널을 먼저 따라 해 보세요."),
+"pt_note2": ("No sign-up, no exchange account. Practice with real signals and virtual funds; link an exchange only once you are convinced.", "不用註冊、不用綁定交易所。用真實訊號和虛擬資金練習，確認有效再綁定。", "가입도, 거래소 연결도 필요 없습니다. 실제 시그널과 가상 자금으로 연습하고, 확신이 들 때 연결하세요."),
+"fx_t": ("The full numbers, not just the wins", "完整數字，不只公開賺的部分", "수익만이 아닌 전체 숫자"),
+"fx_fee": ("after fees (0.1% per trade)", "扣除手續費後（每筆 0.1%）", "수수료 차감 후 (건당 0.1%)"),
+"fx_dd": ("max drawdown (cumulative curve)", "最大回撤（累計曲線）", "최대 낙폭 (누적 곡선)"),
+"fx_sl": ("stop-losses hit", "觸及停損", "손절 도달"),
+"fx_note": ("Calculated at 1× leverage with the same amount on every signal; returns are the sum of each signal's result. Leverage multiplies gains, losses and drawdowns by the same factor. Real-account results including leverage will be published before launch.", "以 1 倍槓桿、每筆訊號同額計算，報酬為每筆結果加總。使用槓桿時，獲利、虧損與回撤都會按倍數放大。含槓桿的真實帳戶成績將於上線前公開。", "1배 레버리지, 시그널마다 같은 금액 기준이며 수익률은 각 시그널 결과의 합입니다. 레버리지를 쓰면 수익·손실·낙폭이 모두 배수만큼 커집니다. 레버리지를 포함한 실제 계좌 성과는 출시 전에 공개합니다."),
+"nt_t": ("What we will never do", "我們絕對不做的事", "저희가 절대 하지 않는 것"),
+"nt1": ("Never touch your funds: we only read your UID and never ask for withdrawal rights", "不碰你的資金：只讀取 UID，絕不要求提款權限", "자금에 손대지 않습니다: UID만 읽고 출금 권한은 요청하지 않습니다"),
+"nt2": ("No managed accounts, no deposits to us", "不代操、不要求你把錢匯給我們", "대리 운용도, 저희 쪽 입금 요구도 없습니다"),
+"nt3": ("No promised returns", "不保證收益", "수익을 약속하지 않습니다"),
+"nt4": ("No paid signal groups, no pressure tactics", "不拉群喊單、不施壓催你下單", "유료 리딩방도, 매수 독촉도 없습니다"),
+"nt5": ("No pay for recruiting people", "不靠拉人頭賺錢", "사람 모집으로 돈 벌지 않습니다"),
+"nt6": ("Stop anytime, no lock-in", "隨時可以停用，不綁約", "언제든 중단 가능, 약정 없음"),
+"bind_opt": ("OPTIONAL · ONLY WHEN YOU ARE READY", "可選 · 確認有效後再綁定", "선택 · 확신이 들 때 연결"),
+"choose_free": ("Practice first", "先模擬交易", "먼저 모의 거래"),
+})
+OVERRIDE.update({
+"pt_note": ("No sign-up, no exchange account. Practice with real signals and virtual funds; link an exchange only once you are convinced.", "不用註冊、不用綁定交易所。用真實訊號和虛擬資金練習，確認有效再綁定。", "가입도, 거래소 연결도 필요 없습니다. 실제 시그널과 가상 자금으로 연습하고, 확신이 들 때 연결하세요."),
+})
+OVERRIDE.update({
+"hero_sub": ("Clear long and short signals with entry, take-profit and stop-loss. Practice free first, link an exchange only when you are convinced.", "清楚的做多、做空訊號，附帶進場、停利、停損。先免費模擬，確認有效再綁定交易所。", "진입가·익절·손절이 담긴 명확한 롱/숏 시그널. 먼저 무료로 모의 거래해 보고, 확신이 들 때 거래소를 연결하세요."),
+})
