@@ -569,3 +569,20 @@ for _lg in POL:
             _pts = [p.replace("與徽章","").replace(" + badge","").replace("+배지","").replace("有效邀請","有效推薦").replace("A valid invite","A valid recommendation").replace("유효 초대","유효 추천") for p in _pts]
             POL[_lg][_i] = (_new, _pts)
 K["card_scan"] = ("Scan to get 10 trial signals", "掃碼領 10 個體驗訊號", "스캔하고 체험 시그널 10개 받기")
+
+# ---------- v13: install as app (PWA) ----------
+K.update({
+"ins_btn": ("Install app", "安裝 App", "앱 설치"),
+"ins_t": ("Put RisingX on your home screen", "把 RisingX 放到手機主畫面", "RisingX를 홈 화면에"),
+"ins_d": ("No app store needed. It opens full screen like an app, and updates by itself.", "不用到 App Store 或 Google Play 下載，安裝後像 App 一樣全螢幕開啟，並自動更新。", "앱스토어 없이 설치하면 앱처럼 전체 화면으로 열리고 자동으로 업데이트됩니다."),
+"ins_and": ("Android · Chrome", "Android · Chrome", "Android · Chrome"),
+"ins_a1": ("Tap “Install app” below", "點下方「安裝 App」", "아래 '앱 설치' 누르기"),
+"ins_a2": ("Or open the ⋮ menu and choose “Install app”", "或點右上角 ⋮ 選單，選「安裝應用程式」", "또는 ⋮ 메뉴에서 '앱 설치' 선택"),
+"ins_ios": ("iPhone · Safari", "iPhone · Safari", "iPhone · Safari"),
+"ins_i1": ("Tap the Share button at the bottom", "點下方的「分享」按鈕", "하단 '공유' 버튼 누르기"),
+"ins_i2": ("Choose “Add to Home Screen”", "選擇「加入主畫面」", "'홈 화면에 추가' 선택"),
+"ins_i3": ("Tap “Add”", "點右上角「新增」", "'추가' 누르기"),
+"ins_ok": ("Installed. Open RisingX from your home screen.", "已安裝，從主畫面打開 RisingX。", "설치 완료. 홈 화면에서 RisingX를 여세요."),
+"ins_close": ("Close", "關閉", "닫기"),
+"ins_bar": ("Install RisingX on your phone", "把 RisingX 安裝到手機", "RisingX를 휴대폰에 설치"),
+})

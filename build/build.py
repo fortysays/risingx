@@ -442,6 +442,20 @@ CSS += '''/* v6: record */
 @media (max-width:980px){.trg{grid-template-columns:1fr}.gds{grid-template-columns:1fr 1fr}}
 @media (max-width:620px){.gds{grid-template-columns:1fr}.rps{grid-template-columns:1fr 1fr}}
 '''
+CSS += '''/* v13: install */
+.insbar{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;display:none;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:rgba(11,16,32,.96);border:1px solid rgba(212,255,58,.35);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.insbar.on{display:flex}.insbar img{width:34px;height:34px;border-radius:9px}.insbar b{flex:1;font-size:13.5px}.insbar .btn{padding:9px 14px;font-size:13px}
+.ix{background:none;border:0;color:var(--mu);font-size:22px;line-height:1;padding:4px 6px;cursor:pointer}
+.insm{position:fixed;inset:0;z-index:80;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6);padding:16px}
+.insm.on{display:flex}@media (min-width:700px){.insm{align-items:center}}
+.insc{position:relative;width:100%;max-width:440px;padding:24px;border-radius:24px;background:var(--bg2);border:1px solid var(--line);text-align:center}
+.insc .ix{position:absolute;right:12px;top:10px}.insi{width:64px;height:64px;border-radius:16px;margin:0 auto 10px;display:block}
+.insc h3{font-size:20px;font-weight:800}.insc>p{color:var(--mu);font-size:14px;margin-top:6px}
+.insg{display:grid;gap:10px;margin-top:16px;text-align:start}.inss{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04)}
+.inss b{font-size:13px;color:var(--cyan)}.inss ol{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px;font-size:14px}
+.insok{display:none;color:var(--up);font-weight:800;margin-top:12px}.insm.done .insok{display:block}.insm.done #insgo{display:none}
+.navins{margin-inline-end:8px}
+'''
 rep('@media (prefers-reduced-motion:reduce)', CSS + '@media (prefers-reduced-motion:reduce)')
 
 # ---------- JS ----------
@@ -506,7 +520,23 @@ function renderReplay(){const{C,S}=RP,W=720,H=250,pad=18,cw=(W-pad*2)/C.length,m
  const w=S.filter(s=>s.res>0).length;let st=0,cur=0;S.forEach(s=>{cur=s.res<0?cur+1:0;st=Math.max(st,cur)});
  document.getElementById("rps").innerHTML=[[45,T.rp_n],[36,T.rp_w],[9,T.rp_l],[3,T.rp_st]].map(([n,t])=>`<div><b>${n}</b>${t}</div>`).join("")}
 
-function renderNew(){renderMkt();renderReplay();renderPol();drawCard();renderMock();document.getElementById("uid").placeholder=T.uid_ph}
+// install as app (PWA)
+(function(){let dp=null;const ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua),stand=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ const m=document.getElementById('insm'),bar=document.getElementById('insbar'),go=document.getElementById('insgo');
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const open=()=>{m.classList.add('on');document.getElementById('ins-ios').style.display=ios?'':'none';document.getElementById('ins-and').style.display=ios?'none':'';go.style.display=(dp&&!ios)?'':'none'};
+ const close=()=>m.classList.remove('on');
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;let x='';try{x=localStorage.getItem('rx_ins_x')}catch(er){}if(!stand&&!x)bar.classList.add('on')});
+ addEventListener('appinstalled',()=>{m.classList.add('done');bar.classList.remove('on')});
+ document.getElementById('insopen').onclick=open;document.querySelectorAll('[data-ins]').forEach(b=>b.onclick=e=>{e.preventDefault();open()});
+ document.getElementById('insclose').onclick=close;m.onclick=e=>{if(e.target===m)close()};
+ document.getElementById('insx').onclick=()=>{bar.classList.remove('on');try{localStorage.setItem('rx_ins_x','1')}catch(x){}};
+ go.onclick=async()=>{if(!dp)return;dp.prompt();const r=await dp.userChoice;if(r.outcome==='accepted'){m.classList.add('done')}dp=null};
+ let x='';try{x=localStorage.getItem('rx_ins_x')}catch(e){}
+ if(!stand&&!x&&ios&&innerWidth<820)setTimeout(()=>bar.classList.add('on'),2500);
+ if(stand)document.querySelectorAll('[data-ins]').forEach(b=>b.style.display='none');
+})();
+function renderNew(){document.querySelectorAll("#insm [data-t],#insbar [data-t]").forEach(e=>e.textContent=T[e.dataset.t]||"");renderMkt();renderReplay();renderPol();drawCard();renderMock();document.getElementById("uid").placeholder=T.uid_ph}
 const _setLang=setLang;setLang=function(l){_setLang(l);renderNew()};
 renderNew();
 document.fonts&&document.fonts.ready.then(drawCard);
@@ -517,5 +547,27 @@ s = s[:last] + JS + s[last:]
 s = s.replace('Autobot', 'Supercycl')
 s = s.replace('["ko","한국어","KO"],', '')
 s = s.replace('if(!D[l])l="en";', 'if(!D[l]||l==="ko")l="en";')
+s = s.replace('<a class="btn bg" href="#practice" data-t="cta_practice"></a></div>', '<a class="btn bg" href="#practice" data-t="cta_practice"></a><a class="btn bg" href="#" data-ins><span data-t="ins_btn"></span> ⤓</a></div>', 1)
+s = s.replace('<div><b>17</b>LANG</div><div><b>300+</b>MARKETS</div>', '<div><b>16</b>LANG</div><div><b>370+</b>MARKETS</div>', 1)
+s = s.replace('17 languages.', '16 languages.')
+# install entry points
+s = s.replace('<a class="btn bp" style="margin-top:14px" href="#pricing">', '<a class="btn bg" style="margin-top:14px;margin-inline-end:8px" href="#" data-ins><span data-t="ins_btn"></span> ⤓</a><a class="btn bp" style="margin-top:14px" href="#pricing">', 1)
+s = s.replace('<meta name="viewport"', '''<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#05070D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RisingX">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon.png">
+''' + '<meta name="viewport"', 1)
+s = s.replace('<script>\nconst POL=', '''<div class="insbar" id="insbar"><img src="icons/icon-192.png" alt=""><b data-t="ins_bar"></b><button class="btn bp" id="insopen" data-t="ins_btn"></button><button class="ix" id="insx" aria-label="close">×</button></div>
+<div class="insm" id="insm" role="dialog" aria-modal="true"><div class="insc"><button class="ix" id="insclose" aria-label="close">×</button>
+<img src="icons/icon-192.png" alt="" class="insi"><h3 data-t="ins_t"></h3><p data-t="ins_d"></p>
+<div class="insg"><div class="inss" id="ins-and"><b data-t="ins_and"></b><ol><li data-t="ins_a1"></li><li data-t="ins_a2"></li></ol></div>
+<div class="inss" id="ins-ios"><b data-t="ins_ios"></b><ol><li data-t="ins_i1"></li><li data-t="ins_i2"></li><li data-t="ins_i3"></li></ol></div></div>
+<p class="insok" id="insok" data-t="ins_ok"></p>
+<button class="btn bp" style="width:100%;margin-top:14px" id="insgo" data-t="ins_btn"></button></div></div>
+''' + '<script>\nconst POL=', 1)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'keys', len(keys))
