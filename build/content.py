@@ -518,3 +518,22 @@ K.update({
 "a4t": ("Pattern recognition", "型態辨識", "패턴 인식"), "a4d": ("Finds repeating patterns in years of data and simplifies them into one signal", "從多年數據中找出重複出現的型態，簡化成一個訊號", "수년간 데이터에서 반복 패턴을 찾아 하나의 시그널로 단순화"),
 "a_lock": ("Core algorithm", "核心演算法", "핵심 알고리즘"), "a_ip": ("IP protected · not disclosed", "知識產權保護 · 不公開", "지식재산권 보호 · 비공개"),
 })
+
+# ---------- v10: Kibot naming, no separate app, Premium -> Meta ----------
+K.update({
+"f_pro4": ("Price and stop alerts (Telegram, LINE)", "到價與停損提醒（Telegram、LINE）", "가격·손절 도달 알림(Telegram, LINE)"),
+"v_app": ("+ Price alerts", "+ 到價提醒", "+ 가격 알림"),
+"rp_demo": ("The chart is an illustration. The four numbers are the real December 2026 record (AI recommended coins, Meta and Alpha signals, +4% take-profit, data as of 24 Dec 10:21 KST). On the platform, the replay uses each coin's real signal record.",
+            "K 線為示意圖；下方四個數字是 2026 年 12 月的實際紀錄（AI 推薦幣種、Meta 與 Alpha 訊號、+4% 停利，統計至 12/24 10:21 韓國時間）。平台內的回放使用各幣種的真實訊號紀錄。",
+            "차트는 예시이며, 아래 네 숫자는 2026년 12월 실제 기록입니다(AI 추천 코인, Meta·Alpha 시그널, +4% 익절, 12/24 10:21 KST 기준). 플랫폼의 리플레이는 각 코인의 실제 시그널 기록을 씁니다."),
+"en_d": ("RisingX runs on Kibot AI: built since 2016, connected to the Binance API since 2017, and updated every hour across every coin listed on Binance futures.",
+         "RisingX 由 Kibot AI 引擎驅動：2016 年開始研發，2017 年起與幣安 API 串接至今，每小時更新幣安合約市場上的全部幣種。",
+         "RisingX는 Kibot AI 엔진으로 움직입니다. 2016년부터 개발했고, 2017년부터 지금까지 바이낸스 API와 연동하며, 바이낸스 선물에 상장된 전 종목을 매시간 갱신합니다."),
+"h16": ("Kibot RSI released", "推出 Kibot RSI", "Kibot RSI 출시"),
+"h17": ("Connected to the Binance API · Kibot Alert", "串接幣安 API · 推出 Kibot Alert 提醒", "바이낸스 API 연동 · Kibot Alert 출시"),
+"h19": ("Kibot AI research · Score chart", "研發 Kibot AI · Score 評分圖表", "Kibot AI 연구 · Score 차트"),
+"h22": ("Meta chart", "推出 Meta 圖表", "Meta 차트 출시"),
+"h23": ("Exchange rebate system · Alpha chart", "交易所返佣系統上線 · Alpha 圖表", "거래소 리베이트 시스템 · Alpha 차트"),
+"h24": ("1% chart · copy-trading platform", "1% 圖表 · 跟單平台上線", "1% 차트 · 카피 트레이딩 플랫폼"),
+})
+K["h24"] = ("1% chart · Supercycl", "1% 圖表 · Supercycl 上線", "1% 차트 · Supercycl 출시")
