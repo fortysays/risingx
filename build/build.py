@@ -682,5 +682,27 @@ s = s.replace('</style>', '.hb{list-style:none;padding:0;margin:16px 0 0;display
   'section.fold .wrap>*:not(.eyebrow):not(h2):not(.lead):not(.fbtn){display:none!important}.fbtn{margin-top:14px}</style>', 1)
 FOLD_JS = '<script>(function(){const ids=["engine","trial","invite","earn","partners"];ids.forEach(id=>{const s=document.getElementById(id);if(!s)return;const w=s.querySelector(".wrap");const lead=w.querySelector(".lead")||w.querySelector("h2");const b=document.createElement("button");b.className="btn bg fbtn";b.type="button";const upd=()=>{b.textContent=(s.classList.contains("fold")?T.fold_more+" ↓":T.fold_less+" ↑")};b.onclick=()=>{s.classList.toggle("fold");upd()};lead.after(b);s.classList.add("fold");upd();document.querySelectorAll(\'a[href="#\'+id+\'"]\').forEach(a=>a.addEventListener("click",()=>{s.classList.remove("fold");upd()}));const o=window.setLang;window.setLang=function(l){o(l);upd()}});})();</script>'
 s = s.replace('</body>', FOLD_JS + '</body>', 1)
+
+# v18 live share wall
+FEED = 'https://script.google.com/macros/s/AKfycbzeDoLbOg87AYNDS7ZXnhybfMsssqT_HKzenUJ3HkneWI3WSeSOZUeWpz2crdPE8KDqaw/exec'
+FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_ds15LSGCpcyfpFke_Z6g4TeD3teBKsZezssDeMlRPPLpVg/viewform'
+LIVE = ('<div class="rvl"><span class="rvdot"></span><span id="rvlt"></span>'
+  '<a class="btn bg rvsb" href="__FORM__" target="_blank" rel="noopener" data-t="rv_share"></a></div>'
+  '<p class="rvrv" data-t="rv_rev"></p>')
+s = s.replace('<p class="lead" data-t="rv_d"></p><div class="rvq">', '<p class="lead" data-t="rv_d"></p>' + LIVE.replace('__FORM__', FORM) + '<div class="rvq">', 1)
+s = s.replace('</style>', '.rvl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:16px 0 4px;font-size:14px;font-weight:700}'
+  '.rvdot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(190,255,80,.6);animation:rvp 1.8s infinite}'
+  '@keyframes rvp{0%{box-shadow:0 0 0 0 rgba(190,255,80,.55)}70%{box-shadow:0 0 0 9px rgba(190,255,80,0)}100%{box-shadow:0 0 0 0 rgba(190,255,80,0)}}'
+  '.rvsb{padding:8px 14px;font-size:13px}.rvrv{font-size:12px;color:var(--mu);margin:4px 0 0}'
+  '.rvg figure.live figcaption b{color:var(--tx,#fff);font-weight:700}.rvg figure.live figcaption i{display:block;font-style:normal;margin-top:3px;color:var(--mu)}</style>', 1)
+LIVE_JS = ('<script>(function(){const F="%s";let n=0;const L=document.getElementById("rvlt");'
+  'const lab=()=>{if(L)L.textContent=n>0?T.rv_live.replace("{n}",n):T.rv_live0};lab();'
+  'const o=window.setLang;window.setLang=function(l){o(l);lab()};'
+  'fetch(F).then(r=>r.json()).then(j=>{n=j.today||0;lab();const g=document.querySelector("#reviews .rvg");if(!g||!j.items||!j.items.length)return;'
+  'j.items.slice(0,8).reverse().forEach(it=>{const f=document.createElement("figure");f.className="live";const im=document.createElement("img");im.src=it.img;im.alt="";im.loading="lazy";im.referrerPolicy="no-referrer";'
+  'im.onerror=()=>f.remove();const c=document.createElement("figcaption");const b=document.createElement("b");b.textContent=[it.coin,it.side==="S"?"Short":"Long",it.pct].filter(Boolean).join(" · ");c.append(b," ",it.d||"");'
+  'if(it.q){const q=document.createElement("i");q.textContent="“"+it.q+"”";c.append(q)}f.append(im,c);g.prepend(f)});'
+  'const all=g.querySelectorAll("figure");for(let k=8;k<all.length;k++)all[k].remove()}).catch(()=>{})})();</script>')
+s = s.replace('</body>', LIVE_JS % FEED + '</body>', 1)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'keys', len(keys))
