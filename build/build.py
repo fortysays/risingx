@@ -513,5 +513,6 @@ document.fonts&&document.fonts.ready.then(drawCard);
 '''
 last = s.rfind('</body>')
 s = s[:last] + JS + s[last:]
+s = s.replace('Autobot', 'Supercycl')
 open(OUT, 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'keys', len(keys))
