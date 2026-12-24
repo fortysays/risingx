@@ -684,10 +684,10 @@ FOLD_JS = '<script>(function(){const ids=["engine","trial","invite","earn","part
 s = s.replace('</body>', FOLD_JS + '</body>', 1)
 
 # v18 live share wall
-FEED = 'https://script.google.com/macros/s/AKfycbzeDoLbOg87AYNDS7ZXnhybfMsssqT_HKzenUJ3HkneWI3WSeSOZUeWpz2crdPE8KDqaw/exec'
+FEED = 'https://script.google.com/macros/s/AKfycbzeDoLbOg87AYNDS7ZXnhybfMsssqT_HKzenUJ3HkneWI3WSeSOZUeWpz2crdPE8KDqaw/exec?feed=rx'
 FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSc_ds15LSGCpcyfpFke_Z6g4TeD3teBKsZezssDeMlRPPLpVg/viewform'
 LIVE = ('<div class="rvl"><span class="rvdot"></span><span id="rvlt"></span>'
-  '<a class="btn bg rvsb" href="__FORM__" target="_blank" rel="noopener" data-t="rv_share"></a></div>'
+  '</div>'
   '<p class="rvrv" data-t="rv_rev"></p>')
 s = s.replace('<p class="lead" data-t="rv_d"></p><div class="rvq">', '<p class="lead" data-t="rv_d"></p>' + LIVE.replace('__FORM__', FORM) + '<div class="rvq">', 1)
 s = s.replace('</style>', '.rvl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:16px 0 4px;font-size:14px;font-weight:700}'
