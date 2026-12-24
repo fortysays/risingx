@@ -9,7 +9,7 @@ async def main():
       await pg.goto(f'file:///home/claude/rxpages/index.html?lang={lang}')
       await pg.wait_for_timeout(1500)
       await pg.evaluate("document.querySelectorAll('.rv').forEach(e=>e.classList.add('in'))")
-      for sec in ['pricing','engine','trial','policy']:
+      for sec in ['invite','earn']:
         el=await pg.query_selector('#'+sec)
         await el.screenshot(path=f'build/shots/{tag}_{lang}_{sec}.png')
       print(lang,tag,'errors:',errs[:5])

@@ -544,3 +544,28 @@ K.update({
 "v_tg": ("Web · Telegram", "網頁・Telegram", "웹·텔레그램"),
 "f_pro4": ("Price and stop alerts (Telegram)", "到價與停損提醒（Telegram）", "가격·손절 도달 알림(텔레그램)"),
 })
+
+# ---------- v12: remove MLM cues ----------
+K.update({
+"inv_t": ("Recommend RisingX to a friend, extend your plan", "推薦給朋友，延長你的使用天數", "친구에게 추천하고 이용 기간 연장"),
+"inv_d": ("A recommendation counts when your friend links an exchange through your link. Rewards are service days, not cash.", "朋友透過你的連結完成交易所綁定，就算一次推薦。獎勵是服務天數，不是現金。", "친구가 내 링크로 거래소 연결을 마치면 추천 1회로 인정됩니다. 보상은 현금이 아닌 이용 기간입니다."),
+"inv_prog": ("My recommendations", "我的推薦", "나의 추천"),
+"inv_of": ("friends linked", "位朋友已完成綁定", "명 연결 완료"),
+"lv1": ("1 friend · Starter +3 days", "1 位朋友 · Starter +3 天", "친구 1명 · Starter +3일"),
+"lv2": ("3 friends · Starter 1 month", "3 位朋友 · Starter 1 個月", "친구 3명 · Starter 1개월"),
+"lv3": ("10 friends · Pro 1 month", "10 位朋友 · Pro 1 個月", "친구 10명 · Pro 1개월"),
+"lv4": ("30 friends · Pro 3 months", "30 位朋友 · Pro 3 個月", "친구 30명 · Pro 3개월"),
+"inv_rule": ("Recommendation rules", "推薦規則", "추천 규칙"),
+"r2d": ("Academy certified. Higher revenue share and monthly coaching.", "完成學院認證。更高分潤、每月專屬輔導。", "아카데미 인증 완료. 더 높은 배분과 월간 코칭."),
+"r3d": ("Runs a trading community or content channel, approved by RisingX. Community dashboard and co-hosted online sessions.", "經營交易社群或內容頻道，經公司審核。社群管理後台、聯合舉辦線上課程。", "트레이딩 커뮤니티·콘텐츠 채널 운영, 회사 심사 통과. 커뮤니티 대시보드와 공동 온라인 강의."),
+"m5": ("Live streaming and online teaching", "直播與線上教學技巧", "라이브·온라인 강의 진행"),
+"kit4": ("Teaching slides", "教學簡報", "강의 자료"),
+"k_est": ("Renewal rate", "續訂率", "재구독률"),
+})
+for _lg in POL:
+    for _i,(_t,_pts) in enumerate(POL[_lg]):
+        if _t in ("邀請獎勵規則","Invite Rewards Rules","초대 보상 규칙"):
+            _new = {"zh-Hant":"推薦獎勵規則","en":"Recommendation Rewards","ko":"추천 보상 규칙"}[_lg]
+            _pts = [p.replace("與徽章","").replace(" + badge","").replace("+배지","").replace("有效邀請","有效推薦").replace("A valid invite","A valid recommendation").replace("유효 초대","유효 추천") for p in _pts]
+            POL[_lg][_i] = (_new, _pts)
+K["card_scan"] = ("Scan to get 10 trial signals", "掃碼領 10 個體驗訊號", "스캔하고 체험 시그널 10개 받기")

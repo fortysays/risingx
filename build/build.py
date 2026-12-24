@@ -121,11 +121,11 @@ s = s[:ps] + PRICING + s[pe:]
 # ---------- invite + earn after pricing ----------
 INVITE = '''
 <section id="invite"><div class="wrap">
-<div class="eyebrow">07 · INVITE <span class="demo">DEMO</span></div>
+<div class="eyebrow">07 · REFER <span class="demo">DEMO</span></div>
 <h2 data-t="inv_t"></h2><p class="lead" data-t="inv_d"></p>
 <div class="ivg">
 <div class="panel rv">
-<div class="ivh"><b data-t="inv_prog"></b><span class="cd"><span data-t="inv_left"></span> <b id="cdown">--</b></span></div>
+<div class="ivh"><b data-t="inv_prog"></b></div>
 <div class="ivn"><b id="ivcount">2</b> / 3 <span data-t="inv_of"></span></div>
 <div class="cov"><i id="ivbar" style="width:66%"></i></div>
 <div class="ladder" id="ladder">
@@ -134,7 +134,6 @@ INVITE = '''
 <div class="lvl"><i>10</i><span data-t="lv3"></span></div>
 <div class="lvl"><i>30</i><span data-t="lv4"></span></div>
 </div>
-<h4 class="sh4" data-t="inv_board"></h4><div id="board"></div>
 <a class="ghost" href="#policy" onclick="openPol(1);return false">› <span data-t="inv_rule"></span></a>
 </div>
 <div class="panel rv"><h4 class="sh4" style="margin-top:0" data-t="inv_card"></h4>
@@ -166,7 +165,7 @@ INVITE = '''
 <div class="kpis k5">
 <div class="kp"><span data-t="k_clicks"></span><b>1,284</b></div><div class="kp"><span data-t="k_reg"></span><b>173</b></div>
 <div class="kp"><span data-t="k_bind"></span><b>96</b></div><div class="kp"><span data-t="k_sub"></span><b>41</b></div>
-<div class="kp hl"><span data-t="k_est"></span><b>$1,870</b></div></div>
+<div class="kp hl"><span data-t="k_est"></span><b>87%</b></div></div>
 <div class="kit"><b data-t="kit_t"></b><span data-t="kit1"></span><span data-t="kit2"></span><span data-t="kit3"></span><span data-t="kit4"></span></div>
 </div>
 <a class="btn bp" style="margin-top:22px" href="#" onclick="return false" data-t="earn_cta"></a>
@@ -459,12 +458,6 @@ function openPol(i){const p=polOf()[i];document.getElementById("drc").innerHTML=
 document.querySelectorAll("#exs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#exs button").forEach(x=>x.classList.remove("on"));b.classList.add("on")});
 document.getElementById("uidgo").onclick=()=>{const v=document.getElementById("uid").value.trim(),r=document.getElementById("uidres");r.style.display="block";
  if(/^\\d{6,12}$/.test(v)){r.className="vr vok";r.textContent="✓ "+T.bind_ok}else{r.className="vr vbad";r.textContent=T.bind_bad}};
-// invite countdown (14-day rounds)
-const R0=Date.UTC(2026,11,21,15,0,0),RL=14*864e5;
-function cd(){let left=RL-((Date.now()-R0)%RL+RL)%RL,d=Math.floor(left/864e5),h=Math.floor(left/36e5)%24,m=Math.floor(left/6e4)%60,sec=Math.floor(left/1e3)%60;
- document.getElementById("cdown").textContent=`${d}d ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")}`}
-cd();setInterval(cd,1000);
-document.getElementById("board").innerHTML=[["Kai***","Taipei",28],["Mei***","Kuala Lumpur",21],["Jun***","Seoul",17],["Ada***","Hong Kong",12],["Ryo***","Singapore",9]].map((x,i)=>`<div class="brow"><i>${i+1}</i>${x[0]} <span style="color:var(--mu)">· ${x[1]}</span><b>${x[2]}</b></div>`).join("");
 // share card
 function drawCard(){const c=document.getElementById("share"),g=c.getContext("2d"),W=c.width,H=c.height;
  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#1b1060");bg.addColorStop(.55,"#06303d");bg.addColorStop(1,"#1f2d00");g.fillStyle=bg;g.fillRect(0,0,W,H);
