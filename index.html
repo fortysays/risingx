@@ -374,7 +374,7 @@ section{padding:64px 0}.kp b{font-size:26px}.cta{padding:40px 20px}
 .insok{display:none;color:var(--up);font-weight:800;margin-top:12px}.insm.done .insok{display:block}.insm.done #insgo{display:none}
 .navins{margin-inline-end:8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@property --sa{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes sweepa{to{--sa:360deg}}
+nav{padding-top:env(safe-area-inset-top)}.lm{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}.lm>*{max-height:100%;overflow-y:auto}#insm{padding-top:env(safe-area-inset-top)}@media (max-width:620px){.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}}@property --sa{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes sweepa{to{--sa:360deg}}
 /* v14 polish */
 .tw{position:relative}
 .tw th:first-child,.tw td:first-child{position:sticky;inset-inline-start:0;background:#0d111b;z-index:1}
@@ -808,7 +808,7 @@ document.querySelectorAll(".rv").forEach(e=>io.observe(e));
 // tabs highlight
 const secs=["top","signals","pricing","earn","partners"];addEventListener("scroll",()=>{let cur="top";secs.forEach(s=>{const el=document.getElementById(s);if(el&&el.getBoundingClientRect().top<200)cur=s});document.querySelectorAll(".tab a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
-let init="en";try{const q=new URLSearchParams(location.search).get("lang");init=q||localStorage.getItem("rx_lang")||"en"}catch(e){}
+let init="en";try{const q=new URLSearchParams(location.search).get("lang");init=q||localStorage.getItem("rx_lang")||(()=>{const ok=LANGS.map(x=>x[0]);for(const n of (navigator.languages||[navigator.language||""])){const l=n.toLowerCase();if(/^zh-(tw|hk|mo)|hant/.test(l))return "zh-Hant";if(l.startsWith("zh"))return "zh-Hans";const c=l.split("-")[0];if(ok.includes(c))return c}return "en"})()}catch(e){}
 setLang(init);
 </script>
 <div class="insbar" id="insbar"><img src="icons/icon-192.png" alt=""><b data-t="ins_bar"></b><button class="btn bp" id="insopen" data-t="ins_btn"></button><button class="ix" id="insx" aria-label="close">×</button></div>

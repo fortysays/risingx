@@ -564,6 +564,9 @@ s = s.replace('(function(){let y=200,p=[];for(let i=0;i<=60;i++){y-= (Math.sin(i
 s = s.replace('font-size="11">EQUITY · 90D · DEMO</text>', 'font-size="11" id="eql"></text><text x="592" y="${p[p.length-1][1]-12}" text-anchor="end" fill="#D4FF3A" font-family="JetBrains Mono" font-size="13">+394.5%</text>', 1)
 s = s.replace('<circle cx="${p[60][0]}" cy="${p[60][1]}"', '<circle cx="${p[p.length-1][0]}" cy="${p[p.length-1][1]}"', 1)
 s = s.replace('risingx.co.kr', 'risingx.io')
+
+s = s.replace('init=q||localStorage.getItem("rx_lang")||"en"', 'init=q||localStorage.getItem("rx_lang")||(()=>{const ok=LANGS.map(x=>x[0]);for(const n of (navigator.languages||[navigator.language||""])){const l=n.toLowerCase();if(/^zh-(tw|hk|mo)|hant/.test(l))return "zh-Hant";if(l.startsWith("zh"))return "zh-Hans";const c=l.split("-")[0];if(ok.includes(c))return c}return "en"})()', 1)
+s = s.replace('</style>', 'nav{padding-top:env(safe-area-inset-top)}.lm{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}.lm>*{max-height:100%;overflow-y:auto}#insm{padding-top:env(safe-area-inset-top)}@media (max-width:620px){.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 22px}}</style>', 1)
 s = s.replace('conic-gradient(from 0deg,rgba(212,255,58,.0) 0deg', 'conic-gradient(from var(--sa),rgba(212,255,58,.0) 0deg', 1)
 s = s.replace('animation:spin 4.5s linear infinite;mask:radial-gradient', 'animation:sweepa 4.5s linear infinite;mask:radial-gradient', 1)
 s = s.replace('</style>', '@property --sa{syntax:"<angle>";inherits:false;initial-value:0deg}@keyframes sweepa{to{--sa:360deg}}</style>', 1)
