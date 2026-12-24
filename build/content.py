@@ -187,7 +187,7 @@ K = {
 "pol_t": ("Policies & rules", "政策與規則", "정책 및 규정"),
 "pol_d": ("Clear rules protect users, partners and licensees.", "規則清楚，用戶、夥伴與授權方都安心。", "명확한 규칙이 사용자·파트너·라이선시를 보호합니다."),
 "pol_read": ("Read", "閱讀全文", "전문 보기"),
-"pol_ver": ("Draft v0.1 · 23 Dec 2026", "草案 v0.1 · 2026-12-23", "초안 v0.1 · 2026-12-23"),
+"pol_ver": ("v0.1 · updated 24 Dec 2026", "v0.1 · 2026-12-24 更新", "v0.1 · 2026-12-24 업데이트"),
 }
 
 # Existing keys whose text changes in these four languages
@@ -585,4 +585,15 @@ K.update({
 "ins_ok": ("Installed. Open RisingX from your home screen.", "已安裝，從主畫面打開 RisingX。", "설치 완료. 홈 화면에서 RisingX를 여세요."),
 "ins_close": ("Close", "關閉", "닫기"),
 "ins_bar": ("Install RisingX on your phone", "把 RisingX 安裝到手機", "RisingX를 휴대폰에 설치"),
+})
+
+# v14 polish
+K.update({
+"tr_lang": ("LANGUAGES", "種語言", "개 언어"),
+"tr_mk": ("FUTURES COINS", "合約幣種", "선물 종목"),
+"tr_ai": ("AI SCANNING", "AI 全天掃描", "AI 상시 스캔"),
+"tr_api": ("ON BINANCE API", "起串接幣安 API", "바이낸스 API 연동"),
+"g_risk": ("RISK", "風險指數", "위험 지수"),
+"swipe": ("Swipe to see more", "左右滑動查看更多", "좌우로 밀어 더 보기"),
+"eq_lbl": ("CUMULATIVE · 303 SIGNALS · 10/01–12/24 · FEES EXCLUDED", "累計報酬 · 303 筆訊號 · 10/01–12/24 · 未計手續費", "누적 수익 · 303건 · 10/01–12/24 · 수수료 제외"),
 })
