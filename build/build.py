@@ -58,6 +58,12 @@ for _lg in ['ja','vi','th','id','ms','hi','ar','tr','ru','es','pt','fr','de']:
     for _k, _v in zip(_SRC, _d['s']):
         D[_lg][keys.index(_k)] = _v
     POL_I18N[_lg] = _d['pol']
+_EX = json.load(open(_os.path.join(_I18N, 'extra.json'), encoding='utf-8'))
+for _lg, _m in _EX.items():
+    if _lg not in D: continue
+    D[_lg] = D[_lg] + [None] * (len(keys) - len(D[_lg]))
+    for _k, _v in _m.items():
+        D[_lg][keys.index(_k)] = _v
 # ko kept as hidden language (reachable only via ?lang=ko, not in menu or auto-detect)
 s = s[:di + 8] + json.dumps(D, ensure_ascii=False) + s[dj + 1:]
 # fall back to English for languages that do not yet have the new strings
@@ -659,5 +665,22 @@ s = s.replace('<div id="vres"></div></div>\n</div></div></section>', '<div id="v
 s = s.replace('<b data-t="bind_t"', '<b data-t="bind_t"', 1)
 s = s.replace('</style>', '.ctah{margin-top:12px;font-size:13px;color:var(--mu)}.fx,.nt{margin-top:18px;padding:20px 22px;border:1px solid rgba(255,255,255,.1);border-radius:16px;background:rgba(255,255,255,.025)}.fx h3,.nt h3{font-size:17px;margin-bottom:12px}.fxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.fxg div{padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03)}.fxg b{display:block;font-size:26px;font-family:var(--mono,monospace)}.fxg span{font-size:13px;color:var(--mu)}.fx p{margin-top:12px;font-size:12.5px;color:var(--mu);line-height:1.6}.nt ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 18px;list-style:none;padding:0;margin:0}.nt li{font-size:14px;line-height:1.5;padding-inline-start:22px;position:relative}.nt li:before{content:"✕";position:absolute;inset-inline-start:0;color:var(--dn,#FF5A6E);font-weight:800}@media(max-width:820px){.fxg{grid-template-columns:minmax(0,1fr)}.nt ul{grid-template-columns:minmax(0,1fr)}}</style>', 1)
 s = s.replace('<a class="btn bp nav-start" href="#pricing" data-t="start">', '<a class="btn bp nav-start" href="#practice" data-t="start">', 1)
+
+# v17: benefits first, real user shares, fold long sections
+s = s.replace('<p class="ctah" data-t="cta_hint"></p>', '<ul class="hb"><li data-t="hb1"></li><li data-t="hb2"></li><li data-t="hb3"></li></ul>', 1)
+_REV = ['aixbt1','iotx','towns4','lumia','lsk','towns1','aixbt2','towns2']
+REVIEWS = ('<section id="reviews"><div class="wrap">'
+  '<div class="eyebrow" data-t="rv_eye"></div><h2 data-t="rv_t"></h2><p class="lead" data-t="rv_d"></p>'
+  '<div class="rvq">' + ''.join(f'<blockquote class="rv"><p data-t="rv_q{i}"></p><cite data-t="rv_who"></cite></blockquote>' for i in (1,2,3)) + '</div>'
+  '<div class="rvg">' + ''.join(f'<figure class="rv"><img src="img/rev/{n}.jpg" alt="" loading="lazy" width="560"><figcaption data-t="rv_date"></figcaption></figure>' for n in _REV) + '</div>'
+  '<p class="rvn" data-t="rv_note"></p></div></section>\n')
+s = s.replace('<section id="paths" style="padding:48px 0 40px">', REVIEWS + '<section id="paths" style="padding:48px 0 40px">', 1)
+s = s.replace('</style>', '.hb{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:8px}.hb li{position:relative;padding-inline-start:26px;font-size:15px;font-weight:600}.hb li:before{content:"✓";position:absolute;inset-inline-start:0;color:var(--lime);font-weight:800}'
+  '.rvq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 16px}.rvq blockquote{margin:0;padding:16px 18px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}.rvq p{font-size:16px;font-weight:700;margin:0 0 8px}.rvq cite{font-style:normal;font-size:12px;color:var(--mu)}'
+  '.rvg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.rvg figure{margin:0;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:#000}.rvg img{display:block;width:100%;height:150px;object-fit:cover;object-position:left top}.rvg figcaption{font-size:11px;color:var(--mu);padding:6px 10px}.rvn{margin-top:12px;font-size:12.5px;color:var(--mu);line-height:1.6}'
+  '@media(max-width:820px){.rvq{grid-template-columns:minmax(0,1fr)}.rvg{grid-template-columns:repeat(2,minmax(0,1fr))}.rvg img{height:110px}}'
+  'section.fold .wrap>*:not(.eyebrow):not(h2):not(.lead):not(.fbtn){display:none!important}.fbtn{margin-top:14px}</style>', 1)
+FOLD_JS = '<script>(function(){const ids=["engine","trial","invite","earn","partners"];ids.forEach(id=>{const s=document.getElementById(id);if(!s)return;const w=s.querySelector(".wrap");const lead=w.querySelector(".lead")||w.querySelector("h2");const b=document.createElement("button");b.className="btn bg fbtn";b.type="button";const upd=()=>{b.textContent=(s.classList.contains("fold")?T.fold_more+" ↓":T.fold_less+" ↑")};b.onclick=()=>{s.classList.toggle("fold");upd()};lead.after(b);s.classList.add("fold");upd();document.querySelectorAll(\'a[href="#\'+id+\'"]\').forEach(a=>a.addEventListener("click",()=>{s.classList.remove("fold");upd()}));const o=window.setLang;window.setLang=function(l){o(l);upd()}});})();</script>'
+s = s.replace('</body>', FOLD_JS + '</body>', 1)
 open(OUT, 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'keys', len(keys))

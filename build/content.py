@@ -652,3 +652,21 @@ OVERRIDE.update({
 OVERRIDE.update({
 "hero_sub": ("Clear long and short signals with entry, take-profit and stop-loss. Practice free first, link an exchange only when you are convinced.", "清楚的做多、做空訊號，附帶進場、停利、停損。先免費模擬，確認有效再綁定交易所。", "진입가·익절·손절이 담긴 명확한 롱/숏 시그널. 먼저 무료로 모의 거래해 보고, 확신이 들 때 거래소를 연결하세요."),
 })
+
+# v17: friend feedback — benefits first, real user shares, fold details
+K.update({
+"hb1": ("AI tells you where to enter, take profit and stop", "AI 直接告訴你：在哪進、在哪停利、在哪停損", "AI가 진입·익절·손절 위치를 바로 알려 줍니다"),
+"hb2": ("Practice free first — no sign-up", "先免費模擬，不用註冊", "가입 없이 먼저 무료 모의 거래"),
+"hb3": ("Losses are published too — check it yourself", "虧損也全部公開，自己就能驗證", "손실도 모두 공개, 직접 확인 가능"),
+"rv_eye": ("REAL USERS", "真實用戶", "실사용자"),
+"rv_t": ("Real trades, shared by users every day", "用戶每天自己分享的實盤成果", "사용자가 매일 직접 공유하는 실제 거래"),
+"rv_d": ("Closed-trade screenshots posted in our community, using RisingX · Kibot AI signals. Usernames, referral codes and QR codes are hidden.", "社群用戶使用 RisingX · Kibot AI 訊號、每天自己貼出的已平倉截圖。用戶名稱、推薦碼與 QR 碼已遮除。", "RisingX · Kibot AI 시그널을 쓰는 커뮤니티 사용자가 매일 직접 올리는 청산 완료 화면입니다. 사용자명·추천 코드·QR은 가렸습니다."),
+"rv_q1": ("“With the signals, I don't panic anymore.”", "「有訊號，心裡不慌。」", "“시그널이 있으니 마음이 불안하지 않아요.”"),
+"rv_q2": ("“It gives me confidence.”", "「有底氣。」", "“든든해요.”"),
+"rv_q3": ("“This trading method is amazing. Thank you!”", "「這個交易方法太棒了，謝謝！」", "“스프 매매법 대박~ 감사드립니다”"),
+"rv_who": ("Community user", "社群用戶", "커뮤니티 사용자"),
+"rv_date": ("Shared on 24 Dec 2026", "2026-12-24 分享", "2026-12-24 공유"),
+"rv_note": ("These are profitable trades that users chose to share, not every trade. The full record, losses included, is in the Proof section. Individual results vary and do not indicate future returns.", "這些是用戶自己選擇分享的獲利交易，並非全部交易。含虧損的完整戰績請看「戰績」區。個人結果不同，也不代表未來收益。", "사용자가 직접 골라 공유한 수익 거래이며 전체 거래가 아닙니다. 손실을 포함한 전체 기록은 '성과' 섹션에 있습니다. 개인 결과는 다르며 미래 수익을 의미하지 않습니다."),
+"fold_more": ("See details", "展開看詳情", "자세히 보기"),
+"fold_less": ("Hide details", "收起", "접기"),
+})
